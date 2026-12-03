@@ -8,23 +8,239 @@
   <link rel="stylesheet" href="../css/auth-profile.css" />
 </head>
 <body>
-  <header id="navbar"></header>
+  <header id="navbar" class="bv-navbar">
+    <div class="bv-navbar-inner">
+      <a class="bv-brand" href="../index.html">
+        <span class="bv-brand-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+          </svg>
+        </span>
+        <span>BookVault</span>
+      </a>
+
+      <form class="bv-search-box" role="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <input
+          type="search"
+          class="bv-search-input"
+          placeholder="Search books, authors, ISBNs..."
+          aria-label="Search books, authors, ISBNs"
+        />
+      </form>
+
+      <nav class="bv-nav-links" aria-label="Primary">
+        <a class="bv-nav-link" href="../index.html">Home</a>
+        <a class="bv-nav-link" href="catalog.html">Catalog</a>
+        <a class="bv-nav-link" href="ebooks.html">E-Books</a>
+        <a class="bv-nav-link" href="my-library.html">My Library</a>
+      </nav>
+
+      <div class="bv-nav-actions">
+        <a class="bv-icon-btn active" href="notifications.html" aria-label="Notifications (3 unread)" title="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+          </svg>
+          <span class="bv-notif-dot" aria-hidden="true"></span>
+        </a>
+        <a class="bv-avatar-btn" href="profile.html" aria-label="User profile" title="Khushi Shah">KS</a>
+      </div>
+    </div>
+  </header>
 
   <main id="app" class="bv-container">
     <div class="bv-notif-header">
       <div class="bv-notif-title-group">
         <h1 class="bv-page-title">Notifications</h1>
-        <span class="bv-badge bv-badge-solid-blue" id="unread-badge">3 Unread</span>
+        <span class="bv-badge bv-badge-solid-blue">3 Unread</span>
       </div>
-      <button type="button" class="bv-btn bv-btn-ghost" id="mark-all-read-btn">Mark all as read</button>
+      <button type="button" class="bv-btn bv-btn-ghost">Mark all as read</button>
     </div>
 
-    <div class="bv-tabs" id="notif-tabs" role="tablist" aria-label="Notification categories"></div>
+    <div class="bv-tabs" role="tablist" aria-label="Notification categories">
+      <button type="button" class="bv-tab-btn active" role="tab" aria-selected="true">
+        <span>All</span>
+        <span class="bv-tab-count">8</span>
+      </button>
+      <button type="button" class="bv-tab-btn" role="tab" aria-selected="false">
+        <span>Due Dates</span>
+        <span class="bv-tab-count">2</span>
+      </button>
+      <button type="button" class="bv-tab-btn" role="tab" aria-selected="false">
+        <span>Holds</span>
+        <span class="bv-tab-count">1</span>
+      </button>
+      <button type="button" class="bv-tab-btn" role="tab" aria-selected="false">
+        <span>System</span>
+        <span class="bv-tab-count">5</span>
+      </button>
+    </div>
 
-    <div class="bv-notif-list" id="notif-list"></div>
+    <div class="bv-notif-list">
+      <article class="bv-notif-card unread">
+        <div class="bv-notif-icon warning">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="15" x2="9" y1="9" y2="15" />
+            <line x1="9" x2="15" y1="9" y2="15" />
+          </svg>
+        </div>
+        <div class="bv-notif-content">
+          <div class="bv-notif-item-title">Book Due Tomorrow</div>
+          <div class="bv-notif-item-msg">The Book &apos;The Midnight Library&apos; is due tomorrow on May 10, 2026. Please renew or return.</div>
+        </div>
+        <div class="bv-notif-meta">
+          <span class="bv-notif-time">2 hours ago</span>
+          <span class="bv-unread-dot" aria-label="Unread"></span>
+        </div>
+      </article>
+
+      <article class="bv-notif-card unread">
+        <div class="bv-notif-icon success">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+            <polyline points="22 4 12 14.01 9 11.01" />
+          </svg>
+        </div>
+        <div class="bv-notif-content">
+          <div class="bv-notif-item-title">Hold Available</div>
+          <div class="bv-notif-item-msg">Your hold request for &apos;Atomic Habits&apos; is now available at the central pickup vault.</div>
+        </div>
+        <div class="bv-notif-meta">
+          <span class="bv-notif-time">5 hours ago</span>
+          <span class="bv-unread-dot" aria-label="Unread"></span>
+        </div>
+      </article>
+
+      <article class="bv-notif-card unread">
+        <div class="bv-notif-icon info">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+          </svg>
+        </div>
+        <div class="bv-notif-content">
+          <div class="bv-notif-item-title">New Arrival in Fiction</div>
+          <div class="bv-notif-item-msg">A new best-seller has been added to our catalog. Read &apos;Empire of Pain&apos; now.</div>
+        </div>
+        <div class="bv-notif-meta">
+          <span class="bv-notif-time">1 day ago</span>
+          <span class="bv-unread-dot" aria-label="Unread"></span>
+        </div>
+      </article>
+
+      <article class="bv-notif-card">
+        <div class="bv-notif-icon danger">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+            <line x1="12" x2="12" y1="9" y2="13" />
+            <line x1="12" x2="12.01" y1="17" y2="17" />
+          </svg>
+        </div>
+        <div class="bv-notif-content">
+          <div class="bv-notif-item-title">Overdue Notice</div>
+          <div class="bv-notif-item-msg">URGENT: Your loan of &apos;Crying in H Mart&apos; is overdue. Fines may accrue soon.</div>
+        </div>
+        <div class="bv-notif-meta">
+          <span class="bv-notif-time">3 days ago</span>
+        </div>
+      </article>
+    </div>
   </main>
 
-  <footer id="footer"></footer>
+  <footer id="footer" class="bv-footer">
+    <div class="bv-footer-inner">
+      <div class="bv-footer-grid">
+        <div>
+          <a class="bv-brand bv-footer-brand" href="../index.html">
+            <span class="bv-brand-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+              </svg>
+            </span>
+            <span>BookVault</span>
+          </a>
+          <p class="bv-footer-desc">
+            A modern, professional SaaS ecosystem for physical library tracking, catalog indexing, and elegant digital lending services.
+          </p>
+        </div>
+        <div>
+          <h3 class="bv-footer-heading">Explore</h3>
+          <ul class="bv-footer-list">
+            <li><a href="catalog.html">Digital Catalog</a></li>
+            <li><a href="catalog.html">New Releases</a></li>
+            <li><a href="ebooks.html">Research Papers</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="bv-footer-heading">Services</h3>
+          <ul class="bv-footer-list">
+            <li><a href="ebooks.html">E-Book Lending</a></li>
+            <li><a href="my-library.html">Mobile App</a></li>
+            <li><a href="auth.html">Account Access</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="bv-footer-heading">Contact</h3>
+          <ul class="bv-footer-list">
+            <li><a href="mailto:support@bookvault.io">support@bookvault.io</a></li>
+            <li>+1 (800) 555-0199</li>
+            <li>Chicago, IL, USA</li>
+          </ul>
+        </div>
+      </div>
+      <div class="bv-footer-bottom">
+        <span>&copy; 2026 BookVault Inc. All rights reserved.</span>
+        <div class="bv-footer-legal">
+          <a href="auth.html">Terms of Service</a>
+          <span>&bull;</span>
+          <a href="auth.html">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <nav id="bv-mobile-nav" class="bv-mobile-nav" aria-label="Mobile navigation">
+    <a class="bv-mobile-nav-item" href="../index.html">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+        <polyline points="9 22 9 12 15 12 15 22" />
+      </svg>
+      <span>Home</span>
+    </a>
+    <a class="bv-mobile-nav-item" href="catalog.html">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.3-4.3" />
+      </svg>
+      <span>Catalog</span>
+    </a>
+    <a class="bv-mobile-nav-item" href="ebooks.html">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+      </svg>
+      <span>E-Books</span>
+    </a>
+    <a class="bv-mobile-nav-item" href="my-library.html">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+      </svg>
+      <span>My Library</span>
+    </a>
+    <a class="bv-mobile-nav-item" href="profile.html">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+        <circle cx="12" cy="7" r="4" />
+      </svg>
+      <span>Profile</span>
+    </a>
+  </nav>
 
   <script src="../js/storage.js"></script>
   <script src="../js/notifications.js"></script>

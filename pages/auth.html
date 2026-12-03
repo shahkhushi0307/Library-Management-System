@@ -3,99 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BookVault — Sign In & Sign Up</title>
+  <title>BookVault — Sign In</title>
   <link rel="stylesheet" href="../css/styles.css" />
   <link rel="stylesheet" href="../css/auth-profile.css" />
 </head>
 <body>
   <main id="app" class="bv-auth-page">
-    <div class="bv-auth-grid">
-      <!-- Create an Account -->
-      <section class="bv-card bv-auth-card" id="signup-card" aria-labelledby="signup-heading">
-        <div class="bv-auth-header">
-          <a class="bv-brand" href="../index.html">
-            <span class="bv-brand-icon" id="brand-icon-signup"></span>
-            <span>BookVault</span>
-          </a>
-          <h1 class="bv-auth-title" id="signup-heading">Create an Account</h1>
-          <p class="bv-auth-subtitle">Start cataloging and borrowing in under a minute</p>
-        </div>
-
-        <form class="bv-auth-form" id="signup-form" novalidate>
-          <div class="bv-form-feedback" id="signup-feedback" role="alert"></div>
-
-          <div class="bv-field">
-            <label class="bv-label" for="signup-name">Full Name</label>
-            <input class="bv-input" id="signup-name" name="fullName" type="text" placeholder="John Doe" required />
-          </div>
-
-          <div class="bv-field">
-            <label class="bv-label" for="signup-email">Email Address</label>
-            <input class="bv-input" id="signup-email" name="email" type="email" placeholder="john@example.com" required />
-          </div>
-
-          <div class="bv-field">
-            <label class="bv-label" for="signup-password">Password</label>
-            <div class="bv-input-wrap">
-              <input class="bv-input bv-input-password" id="signup-password" name="password" type="password" placeholder="Minimum 8 characters" required />
-              <button type="button" class="bv-eye-btn" data-toggle-password="signup-password" aria-label="Toggle password visibility"></button>
-            </div>
-            <div class="bv-strength-wrap" id="password-strength-wrap">
-              <div class="bv-strength-bars">
-                <span class="bv-strength-segment"></span>
-                <span class="bv-strength-segment"></span>
-                <span class="bv-strength-segment"></span>
-                <span class="bv-strength-segment"></span>
-              </div>
-              <span class="bv-strength-label" id="password-strength-label">Enter at least 8 characters</span>
-            </div>
-          </div>
-
-          <div class="bv-field">
-            <label class="bv-label" for="signup-confirm">Confirm Password</label>
-            <div class="bv-input-wrap">
-              <input class="bv-input bv-input-password" id="signup-confirm" name="confirmPassword" type="password" placeholder="Re-enter password" required />
-              <button type="button" class="bv-eye-btn" data-toggle-password="signup-confirm" aria-label="Toggle password visibility"></button>
-            </div>
-          </div>
-
-          <label class="bv-checkbox-label">
-            <input type="checkbox" id="signup-terms" checked required />
-            <span>I agree to the <a href="#terms" onclick="return false;">Terms of Service</a> &amp; <a href="#privacy" onclick="return false;">Privacy Policy</a></span>
-          </label>
-
-          <button type="submit" class="bv-btn bv-btn-primary bv-btn-block">Create Account</button>
-        </form>
-
-        <p class="bv-auth-footer">
-          Already have an account? <a href="#signin-card" id="focus-signin-link">Sign in</a>
-        </p>
-      </section>
-
-      <!-- Sign in to your account -->
+    <div class="bv-auth-single">
       <section class="bv-card bv-auth-card" id="signin-card" aria-labelledby="signin-heading">
         <div class="bv-auth-header">
           <a class="bv-brand" href="../index.html">
-            <span class="bv-brand-icon" id="brand-icon-signin"></span>
+            <span class="bv-brand-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+              </svg>
+            </span>
             <span>BookVault</span>
           </a>
-          <h2 class="bv-auth-title" id="signin-heading">Sign in to your account</h2>
+          <h1 class="bv-auth-title" id="signin-heading">Sign in to your account</h1>
           <p class="bv-auth-subtitle">Access physical &amp; e-books instantly</p>
         </div>
 
-        <form class="bv-auth-form" id="signin-form" novalidate>
-          <div class="bv-form-feedback" id="signin-feedback" role="alert"></div>
-
+        <form class="bv-auth-form" id="signin-form">
           <div class="bv-field">
             <label class="bv-label" for="signin-email">Email Address</label>
-            <input class="bv-input" id="signin-email" name="email" type="email" value="khushi.shah@bookvault.io" placeholder="admin@bookvault.io" required />
+            <input class="bv-input" id="signin-email" name="email" type="email" value="khushi.shah@bookvault.io" placeholder="admin@bookvault.io" />
           </div>
 
           <div class="bv-field">
             <label class="bv-label" for="signin-password">Password</label>
             <div class="bv-input-wrap">
-              <input class="bv-input bv-input-password" id="signin-password" name="password" type="password" value="password123" placeholder="Enter your password" required />
-              <button type="button" class="bv-eye-btn" data-toggle-password="signin-password" aria-label="Toggle password visibility"></button>
+              <input class="bv-input bv-input-password" id="signin-password" name="password" type="password" value="password123" placeholder="Enter your password" />
+              <button type="button" class="bv-eye-btn" aria-label="Password visibility">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
             </div>
           </div>
 
@@ -107,12 +52,12 @@
             <a href="forgot-password.html">Forgot password?</a>
           </div>
 
-          <button type="submit" class="bv-btn bv-btn-primary bv-btn-block">Sign In</button>
+          <button type="button" class="bv-btn bv-btn-primary bv-btn-block">Sign In</button>
 
           <div class="bv-divider"><span>or continue with</span></div>
 
           <div class="bv-oauth-grid">
-            <button type="button" class="bv-btn bv-btn-outline" data-oauth="Google">
+            <button type="button" class="bv-btn bv-btn-outline">
               <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
                 <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7z"/>
                 <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1C3.3 21.4 7.3 24 12 24z"/>
@@ -121,7 +66,7 @@
               </svg>
               <span>Google</span>
             </button>
-            <button type="button" class="bv-btn bv-btn-outline" data-oauth="Apple">
+            <button type="button" class="bv-btn bv-btn-outline">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/>
               </svg>
@@ -131,7 +76,7 @@
         </form>
 
         <p class="bv-auth-footer">
-          Don&apos;t have an account? <a href="#signup-card" id="focus-signup-link">Sign up</a>
+          Don&apos;t have an account? <a href="signup.html">Sign up</a>
         </p>
       </section>
     </div>

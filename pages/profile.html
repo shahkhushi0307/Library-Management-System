@@ -8,31 +8,74 @@
   <link rel="stylesheet" href="../css/auth-profile.css" />
 </head>
 <body>
-  <header id="navbar"></header>
+  <header id="navbar" class="bv-navbar">
+    <div class="bv-navbar-inner">
+      <a class="bv-brand" href="../index.html">
+        <span class="bv-brand-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+          </svg>
+        </span>
+        <span>BookVault</span>
+      </a>
+
+      <form class="bv-search-box" role="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <input
+          type="search"
+          class="bv-search-input"
+          placeholder="Search books, authors, ISBNs..."
+          aria-label="Search books, authors, ISBNs"
+        />
+      </form>
+
+      <nav class="bv-nav-links" aria-label="Primary">
+        <a class="bv-nav-link" href="../index.html">Home</a>
+        <a class="bv-nav-link" href="catalog.html">Catalog</a>
+        <a class="bv-nav-link" href="ebooks.html">E-Books</a>
+        <a class="bv-nav-link" href="my-library.html">My Library</a>
+      </nav>
+
+      <div class="bv-nav-actions">
+        <a class="bv-icon-btn" href="notifications.html" aria-label="Notifications (3 unread)" title="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+          </svg>
+          <span class="bv-notif-dot" aria-hidden="true"></span>
+        </a>
+        <a class="bv-avatar-btn active" href="profile.html" aria-label="User profile" title="Khushi Shah">KS</a>
+      </div>
+    </div>
+  </header>
 
   <main id="app" class="bv-container">
     <div class="bv-profile-layout">
       <!-- Left Profile Summary Card -->
       <aside class="bv-card bv-profile-sidebar" aria-label="Member summary">
-        <div class="bv-profile-avatar" id="profile-avatar">KS</div>
-        <h1 class="bv-profile-name" id="profile-display-name">Khushi Shah</h1>
-        <p class="bv-profile-email" id="profile-display-email">khushi.shah@bookvault.io</p>
-        <span class="bv-badge bv-badge-blue" id="profile-tier-badge">Premium Student</span>
+        <div class="bv-profile-avatar">KS</div>
+        <h1 class="bv-profile-name">Khushi Shah</h1>
+        <p class="bv-profile-email">khushi.shah@bookvault.io</p>
+        <span class="bv-badge bv-badge-blue">Premium Student</span>
 
         <div class="bv-profile-stats">
           <div class="bv-profile-stat-row">
             <span class="bv-profile-stat-label">Member Since</span>
-            <span class="bv-profile-stat-val" id="profile-since">Sep 2024</span>
+            <span class="bv-profile-stat-val">Sep 2024</span>
           </div>
           <div class="bv-profile-stat-row">
             <span class="bv-profile-stat-label">Fines Accrued</span>
-            <span class="bv-profile-stat-val success" id="profile-fines">$0.00</span>
+            <span class="bv-profile-stat-val success">$0.00</span>
           </div>
         </div>
 
         <div class="bv-profile-actions">
-          <button type="button" class="bv-btn bv-btn-primary bv-btn-block" id="edit-profile-btn">Edit Profile</button>
-          <button type="button" class="bv-btn bv-btn-outline bv-btn-block" id="signout-btn">Sign Out</button>
+          <button type="button" class="bv-btn bv-btn-primary bv-btn-block">Edit Profile</button>
+          <a class="bv-btn bv-btn-outline bv-btn-block" href="auth.html">Sign Out</a>
         </div>
       </aside>
 
@@ -48,25 +91,20 @@
             <div class="bv-info-grid">
               <div class="bv-field">
                 <label class="bv-label" for="info-fullname">Full Name</label>
-                <input class="bv-input" id="info-fullname" name="fullName" type="text" readonly required />
+                <input class="bv-input" id="info-fullname" name="fullName" type="text" value="Khushi Shah" readonly />
               </div>
               <div class="bv-field">
                 <label class="bv-label" for="info-email">Email Address</label>
-                <input class="bv-input" id="info-email" name="email" type="email" readonly required />
+                <input class="bv-input" id="info-email" name="email" type="email" value="khushi.shah@bookvault.io" readonly />
               </div>
               <div class="bv-field">
                 <label class="bv-label" for="info-phone">Phone Number</label>
-                <input class="bv-input" id="info-phone" name="phone" type="tel" readonly />
+                <input class="bv-input" id="info-phone" name="phone" type="tel" value="+1 (555) 019-3245" readonly />
               </div>
               <div class="bv-field">
                 <label class="bv-label" for="info-address">Address</label>
-                <input class="bv-input" id="info-address" name="address" type="text" readonly />
+                <input class="bv-input" id="info-address" name="address" type="text" value="842 Library Way, Chicago, IL" readonly />
               </div>
-            </div>
-
-            <div class="bv-edit-actions" id="profile-edit-actions">
-              <button type="button" class="bv-btn bv-btn-outline" id="cancel-edit-btn">Cancel</button>
-              <button type="submit" class="bv-btn bv-btn-primary">Save Changes</button>
             </div>
           </form>
         </section>
@@ -75,19 +113,183 @@
         <section class="bv-card bv-section-card" aria-labelledby="reading-prefs-heading">
           <h2 class="bv-section-title" id="reading-prefs-heading">Reading Preferences</h2>
           <p class="bv-section-subtitle">Choose your favorite genres to help us recommend better matches.</p>
-          <div class="bv-chips-wrap" id="genre-chips"></div>
+          <div class="bv-chips-wrap">
+            <button type="button" class="bv-chip selected">Fiction</button>
+            <button type="button" class="bv-chip selected">Non-Fiction</button>
+            <button type="button" class="bv-chip selected">Sci-Fi &amp; Fantasy</button>
+            <button type="button" class="bv-chip">History</button>
+            <button type="button" class="bv-chip selected">Technology</button>
+            <button type="button" class="bv-chip">Biography</button>
+            <button type="button" class="bv-chip">Art</button>
+          </div>
         </section>
 
         <!-- Notification Settings -->
         <section class="bv-card bv-section-card" aria-labelledby="notif-settings-heading">
           <h2 class="bv-section-title" id="notif-settings-heading">Notification Settings</h2>
-          <div class="bv-notif-settings-list" id="notif-settings-list"></div>
+          <div class="bv-notif-settings-list">
+            <div class="bv-notif-setting-row">
+              <div>
+                <div class="bv-notif-setting-title">Due Date Reminders</div>
+                <div class="bv-notif-setting-desc">Get notified when checkout dates are approaching.</div>
+              </div>
+              <div class="bv-toggle-group">
+                <label class="bv-toggle-item">
+                  <span>Email</span>
+                  <span class="bv-switch">
+                    <input type="checkbox" checked />
+                    <span class="bv-slider"></span>
+                  </span>
+                </label>
+                <label class="bv-toggle-item">
+                  <span>Push</span>
+                  <span class="bv-switch">
+                    <input type="checkbox" checked />
+                    <span class="bv-slider"></span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="bv-notif-setting-row">
+              <div>
+                <div class="bv-notif-setting-title">Hold Availability</div>
+                <div class="bv-notif-setting-desc">Receive alert when a requested book is ready for pickup.</div>
+              </div>
+              <div class="bv-toggle-group">
+                <label class="bv-toggle-item">
+                  <span>Email</span>
+                  <span class="bv-switch">
+                    <input type="checkbox" checked />
+                    <span class="bv-slider"></span>
+                  </span>
+                </label>
+                <label class="bv-toggle-item">
+                  <span>Push</span>
+                  <span class="bv-switch">
+                    <input type="checkbox" />
+                    <span class="bv-slider"></span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="bv-notif-setting-row">
+              <div>
+                <div class="bv-notif-setting-title">New Arrivals</div>
+                <div class="bv-notif-setting-desc">Stay updated on newly acquired catalog items in your preferred genres.</div>
+              </div>
+              <div class="bv-toggle-group">
+                <label class="bv-toggle-item">
+                  <span>Email</span>
+                  <span class="bv-switch">
+                    <input type="checkbox" />
+                    <span class="bv-slider"></span>
+                  </span>
+                </label>
+                <label class="bv-toggle-item">
+                  <span>Push</span>
+                  <span class="bv-switch">
+                    <input type="checkbox" />
+                    <span class="bv-slider"></span>
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
         </section>
       </div>
     </div>
   </main>
 
-  <footer id="footer"></footer>
+  <footer id="footer" class="bv-footer">
+    <div class="bv-footer-inner">
+      <div class="bv-footer-grid">
+        <div>
+          <a class="bv-brand bv-footer-brand" href="../index.html">
+            <span class="bv-brand-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+              </svg>
+            </span>
+            <span>BookVault</span>
+          </a>
+          <p class="bv-footer-desc">
+            A modern, professional SaaS ecosystem for physical library tracking, catalog indexing, and elegant digital lending services.
+          </p>
+        </div>
+        <div>
+          <h3 class="bv-footer-heading">Explore</h3>
+          <ul class="bv-footer-list">
+            <li><a href="catalog.html">Digital Catalog</a></li>
+            <li><a href="catalog.html">New Releases</a></li>
+            <li><a href="ebooks.html">Research Papers</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="bv-footer-heading">Services</h3>
+          <ul class="bv-footer-list">
+            <li><a href="ebooks.html">E-Book Lending</a></li>
+            <li><a href="my-library.html">Mobile App</a></li>
+            <li><a href="auth.html">Account Access</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="bv-footer-heading">Contact</h3>
+          <ul class="bv-footer-list">
+            <li><a href="mailto:support@bookvault.io">support@bookvault.io</a></li>
+            <li>+1 (800) 555-0199</li>
+            <li>Chicago, IL, USA</li>
+          </ul>
+        </div>
+      </div>
+      <div class="bv-footer-bottom">
+        <span>&copy; 2026 BookVault Inc. All rights reserved.</span>
+        <div class="bv-footer-legal">
+          <a href="auth.html">Terms of Service</a>
+          <span>&bull;</span>
+          <a href="auth.html">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <nav id="bv-mobile-nav" class="bv-mobile-nav" aria-label="Mobile navigation">
+    <a class="bv-mobile-nav-item" href="../index.html">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+        <polyline points="9 22 9 12 15 12 15 22" />
+      </svg>
+      <span>Home</span>
+    </a>
+    <a class="bv-mobile-nav-item" href="catalog.html">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.3-4.3" />
+      </svg>
+      <span>Catalog</span>
+    </a>
+    <a class="bv-mobile-nav-item" href="ebooks.html">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+      </svg>
+      <span>E-Books</span>
+    </a>
+    <a class="bv-mobile-nav-item" href="my-library.html">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+      </svg>
+      <span>My Library</span>
+    </a>
+    <a class="bv-mobile-nav-item active" href="profile.html">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+        <circle cx="12" cy="7" r="4" />
+      </svg>
+      <span>Profile</span>
+    </a>
+  </nav>
 
   <script src="../js/storage.js"></script>
   <script src="../js/profile.js"></script>
