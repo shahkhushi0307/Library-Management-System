@@ -144,10 +144,10 @@ function setupSelectAll() {
 function updateBulkBar() {
   var bar = document.getElementById('holds-bulk-bar');
   if (selectedIds.length > 0) {
-    bar.classList.add('visible');
+    bar.classList.add('show');
     document.getElementById('bulk-count-label').textContent = selectedIds.length + ' selected';
   } else {
-    bar.classList.remove('visible');
+    bar.classList.remove('show');
   }
 }
 

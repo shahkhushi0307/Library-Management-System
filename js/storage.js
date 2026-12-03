@@ -350,35 +350,35 @@ function renderSidebar(activePage) {
 
   var navHtml = '';
   for (var j = 0; j < links.length; j++) {
-    var item      = links[j];
+    var item        = links[j];
     var activeClass = item.key === activePage ? ' class="active"' : '';
-    var badge     = '';
+    var badge       = '';
     if (item.badge) {
-      badge = '<span class="nav-badge">' + item.badge + '</span>';
+      badge = '<span class="sb-badge">' + item.badge + '</span>';
     }
     navHtml += '<li><a href="' + item.href + '"' + activeClass + '>';
-    navHtml += '<span class="nav-icon">' + item.icon + '</span>';
+    navHtml += '<span class="sb-icon">' + item.icon + '</span>';
     navHtml += '<span>' + item.label + '</span>' + badge;
     navHtml += '</a></li>';
   }
 
   el.innerHTML =
-    '<div class="sidebar-brand">' +
-      '<div class="brand-icon">📚</div>' +
-      '<div>' +
-        '<div class="brand-name">BookVault</div>' +
-        '<div class="brand-role">Admin Console</div>' +
+    '<div class="sb-brand">' +
+      '<div class="sb-logo">📚</div>' +
+      '<div class="sb-brand-text">' +
+        '<div class="sb-name">BookVault</div>' +
+        '<div class="sb-role">Admin Console</div>' +
       '</div>' +
     '</div>' +
-    '<ul class="sidebar-nav">' +
-      '<li class="nav-section">Main Menu</li>' +
+    '<ul class="sb-nav">' +
+      '<li class="sb-section">Main Menu</li>' +
       navHtml +
     '</ul>' +
-    '<div class="sidebar-footer">' +
-      '<div class="avatar">A</div>' +
-      '<div class="user-info">' +
-        '<div class="user-name">Admin User</div>' +
-        '<div class="user-email">admin@bookvault.com</div>' +
+    '<div class="sb-footer">' +
+      '<div class="sb-avatar">A</div>' +
+      '<div class="sb-user">' +
+        '<div class="sb-user-name">Admin User</div>' +
+        '<div class="sb-user-role">Administrator</div>' +
       '</div>' +
     '</div>';
 }
