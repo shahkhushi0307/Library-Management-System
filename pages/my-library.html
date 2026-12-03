@@ -8,11 +8,62 @@
   <link rel="stylesheet" href="../css/catalog-library.css" />
 </head>
 <body>
-  <header id="navbar"></header>
+  <header id="navbar" class="bv-navbar">
+    <div class="bv-nav-inner">
+      <a href="../index.html" class="bv-brand">
+        <span class="bv-brand-icon">BV</span>
+        <span>BookVault</span>
+      </a>
+      <nav class="bv-nav-links" aria-label="Primary">
+        <a href="../index.html" class="bv-nav-link">Home</a>
+        <a href="catalog.html" class="bv-nav-link">Catalog</a>
+        <a href="my-library.html" class="bv-nav-link active">My Library</a>
+      </nav>
+      <div class="bv-nav-user">
+        <span>Sumit Tiwari</span>
+        <span class="bv-avatar">ST</span>
+      </div>
+    </div>
+  </header>
 
-  <main id="app"></main>
+  <main id="app" class="bv-container">
+    <div class="bv-section-head">
+      <div>
+        <h1 style="font-size: 1.65rem; font-weight: 800;">My Library</h1>
+        <p style="font-size: 0.9rem; color: var(--bv-text-muted);">Manage your borrowed books, holds, wishlist, collections, and borrowing history.</p>
+      </div>
+      <a href="catalog.html" class="bv-btn bv-btn-primary">Browse Catalog</a>
+    </div>
 
-  <footer id="footer"></footer>
+    <section class="bv-summary-grid">
+      <div class="bv-summary-card">
+        <div class="bv-summary-label">Borrowed</div>
+        <div class="bv-summary-value" id="sum-borrowed">0</div>
+      </div>
+      <div class="bv-summary-card">
+        <div class="bv-summary-label">On Hold</div>
+        <div class="bv-summary-value" id="sum-holds">0</div>
+      </div>
+      <div class="bv-summary-card">
+        <div class="bv-summary-label">Read This Year</div>
+        <div class="bv-summary-value" id="sum-read-year">0</div>
+      </div>
+    </section>
+
+    <div class="bv-tabs" role="tablist">
+      <button type="button" class="bv-tab-btn active" data-tab="borrowed">Borrowed</button>
+      <button type="button" class="bv-tab-btn" data-tab="holds">On Hold</button>
+      <button type="button" class="bv-tab-btn" data-tab="wishlist">Wishlist</button>
+      <button type="button" class="bv-tab-btn" data-tab="collections">Collections</button>
+      <button type="button" class="bv-tab-btn" data-tab="history">History</button>
+    </div>
+
+    <section id="tab-content"></section>
+  </main>
+
+  <footer id="footer" class="bv-footer">
+    BookVault Library Management System — Patron Portal
+  </footer>
 
   <script src="../js/storage.js"></script>
   <script src="../js/books-data.js"></script>

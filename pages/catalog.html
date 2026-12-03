@@ -8,11 +8,111 @@
   <link rel="stylesheet" href="../css/catalog-library.css" />
 </head>
 <body>
-  <header id="navbar"></header>
+  <header id="navbar" class="bv-navbar">
+    <div class="bv-nav-inner">
+      <a href="../index.html" class="bv-brand">
+        <span class="bv-brand-icon">BV</span>
+        <span>BookVault</span>
+      </a>
+      <nav class="bv-nav-links" aria-label="Primary">
+        <a href="../index.html" class="bv-nav-link">Home</a>
+        <a href="catalog.html" class="bv-nav-link active">Catalog</a>
+        <a href="my-library.html" class="bv-nav-link">My Library</a>
+      </nav>
+      <div class="bv-nav-user">
+        <span>Sumit Tiwari</span>
+        <span class="bv-avatar">ST</span>
+      </div>
+    </div>
+  </header>
 
-  <main id="app"></main>
+  <main id="app" class="bv-container">
+    <div class="bv-catalog-header">
+      <div>
+        <h1 style="font-size: 1.65rem; font-weight: 800;">Library Catalog</h1>
+        <p style="font-size: 0.9rem; color: var(--bv-text-muted);">Explore physical books, e-books, and audiobooks.</p>
+      </div>
+      <div class="bv-catalog-search-bar">
+        <input type="search" id="catalog-search" class="bv-input" placeholder="Search title, author, ISBN..." aria-label="Search books" />
+        <button type="button" id="toggle-filters-btn" class="bv-btn bv-btn-outline bv-mobile-filter-btn">Filters</button>
+      </div>
+    </div>
 
-  <footer id="footer"></footer>
+    <div class="bv-catalog-layout">
+      <aside id="filters-sidebar" class="bv-filters-sidebar">
+        <div class="bv-filters-head">
+          <h3 style="font-size: 1rem;">Filters</h3>
+          <button type="button" id="clear-filters-btn" class="bv-btn bv-btn-outline bv-btn-sm">Clear all</button>
+        </div>
+
+        <div class="bv-filter-group">
+          <h4>Categories</h4>
+          <div id="filter-categories" class="bv-check-list"></div>
+        </div>
+
+        <div class="bv-filter-group">
+          <h4>Availability</h4>
+          <div class="bv-check-list">
+            <label class="bv-check-item"><input type="checkbox" name="availability" value="available" /> Available Now</label>
+            <label class="bv-check-item"><input type="checkbox" name="availability" value="waitlist" /> Waitlist / Hold</label>
+          </div>
+        </div>
+
+        <div class="bv-filter-group">
+          <h4>Format</h4>
+          <div id="filter-formats" class="bv-check-list"></div>
+        </div>
+
+        <div class="bv-filter-group">
+          <h4>Language</h4>
+          <div id="filter-languages" class="bv-check-list"></div>
+        </div>
+
+        <div class="bv-filter-group">
+          <h4>Min Rating</h4>
+          <select id="filter-rating" class="bv-input">
+            <option value="0">Any Rating</option>
+            <option value="4.5">4.5 ★ & above</option>
+            <option value="4.0">4.0 ★ & above</option>
+            <option value="3.5">3.5 ★ & above</option>
+          </select>
+        </div>
+
+        <div class="bv-filter-group">
+          <h4>Publication Year</h4>
+          <select id="filter-year" class="bv-input">
+            <option value="all">Any Year</option>
+            <option value="2020+">2020 & Newer</option>
+            <option value="2010-2019">2010 – 2019</option>
+            <option value="pre2010">Before 2010</option>
+          </select>
+        </div>
+      </aside>
+
+      <section>
+        <div class="bv-catalog-toolbar">
+          <div id="results-count" style="font-size: 0.9rem; font-weight: 600; color: var(--bv-text-secondary);">Showing 0 books</div>
+          <div class="bv-toolbar-right">
+            <select id="sort-select" class="bv-input" style="width: auto;" aria-label="Sort books">
+              <option value="popular">Sort: Popular</option>
+              <option value="rating">Sort: Highest Rated</option>
+              <option value="newest">Sort: Newest</option>
+              <option value="title">Sort: Title A–Z</option>
+            </select>
+            <button type="button" id="view-grid-btn" class="bv-btn bv-btn-soft bv-btn-sm" title="Grid view">Grid</button>
+            <button type="button" id="view-list-btn" class="bv-btn bv-btn-outline bv-btn-sm" title="List view">List</button>
+          </div>
+        </div>
+
+        <div id="catalog-books" class="bv-books-grid"></div>
+        <div id="catalog-pagination" class="bv-pagination"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="footer" class="bv-footer">
+    BookVault Library Management System — Patron Portal
+  </footer>
 
   <script src="../js/storage.js"></script>
   <script src="../js/books-data.js"></script>

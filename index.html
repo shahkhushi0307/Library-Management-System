@@ -3,16 +3,99 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BookVault — Home</title>
+  <title>BookVault — Patron Home</title>
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="stylesheet" href="css/catalog-library.css" />
 </head>
 <body>
-  <header id="navbar"></header>
+  <header id="navbar" class="bv-navbar">
+    <div class="bv-nav-inner">
+      <a href="index.html" class="bv-brand">
+        <span class="bv-brand-icon">BV</span>
+        <span>BookVault</span>
+      </a>
+      <nav class="bv-nav-links" aria-label="Primary">
+        <a href="index.html" class="bv-nav-link active">Home</a>
+        <a href="pages/catalog.html" class="bv-nav-link">Catalog</a>
+        <a href="pages/my-library.html" class="bv-nav-link">My Library</a>
+      </nav>
+      <div class="bv-nav-user">
+        <span id="nav-member-name">Sumit Tiwari</span>
+        <span class="bv-avatar">ST</span>
+      </div>
+    </div>
+  </header>
 
-  <main id="app"></main>
+  <main id="app" class="bv-container">
+    <section class="bv-hero">
+      <div class="bv-hero-grid">
+        <div>
+          <span class="bv-hero-eyebrow">Welcome back to BookVault</span>
+          <h1>Discover your next great read</h1>
+          <p>Browse physical books, e-books, and audiobooks across every genre. Borrow instantly or place a hold in seconds.</p>
+          <form id="home-search-form" class="bv-hero-search">
+            <input type="search" id="home-search-input" placeholder="Search by title, author, ISBN, or category..." aria-label="Search catalog" />
+            <button type="submit" class="bv-btn bv-btn-primary">Search Catalog</button>
+          </form>
+        </div>
 
-  <footer id="footer"></footer>
+        <div class="bv-dashboard-card">
+          <div class="bv-dashboard-card-head">
+            <span>Your Library Dashboard</span>
+            <a href="pages/my-library.html">Open My Library →</a>
+          </div>
+          <div class="bv-dash-stats">
+            <div class="bv-dash-stat">
+              <div class="bv-dash-stat-label">Books Checked Out</div>
+              <div class="bv-dash-stat-value" id="dash-checked-out">0</div>
+            </div>
+            <div class="bv-dash-stat">
+              <div class="bv-dash-stat-label">Active Holds</div>
+              <div class="bv-dash-stat-value" id="dash-active-holds">0</div>
+            </div>
+            <div class="bv-dash-stat">
+              <div class="bv-dash-stat-label">Overdue Fines</div>
+              <div class="bv-dash-stat-value" id="dash-fines">$0.00</div>
+            </div>
+            <div class="bv-dash-stat">
+              <div class="bv-dash-stat-label">Member Status</div>
+              <div class="bv-dash-stat-value status-ok" id="dash-member-status">Active Patron</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="bv-section-head">
+        <h2>Featured Books</h2>
+        <a href="pages/catalog.html" class="bv-btn bv-btn-outline bv-btn-sm">View Full Catalog →</a>
+      </div>
+      <div id="featured-shelf" class="bv-shelf-grid"></div>
+    </section>
+
+    <section class="bv-home-split">
+      <div class="bv-panel">
+        <div class="bv-section-head">
+          <h2>Browse Categories</h2>
+        </div>
+        <p style="font-size: 0.88rem; color: var(--bv-text-muted);">Jump straight into a curated shelf.</p>
+        <div id="home-categories" class="bv-category-pills"></div>
+      </div>
+
+      <div class="bv-panel">
+        <div class="bv-section-head">
+          <h2>Popular This Week</h2>
+          <a href="pages/catalog.html?sort=popular" style="font-size: 0.85rem; font-weight: 600;">See all</a>
+        </div>
+        <div id="popular-list" class="bv-popular-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer" class="bv-footer">
+    BookVault Library Management System — Patron Portal
+  </footer>
 
   <script src="js/storage.js"></script>
   <script src="js/books-data.js"></script>
