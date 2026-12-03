@@ -1,240 +1,339 @@
 // Admin Holds Management logic (Member 4)
-'use strict';
 
-let holdsFilter = { tab: 'all', search: '', branch: 'all', sort: 'date-asc' };
-let selectedHolds = new Set();
+var holdsTab    = 'all';
+var holdsSearch = '';
+var holdsBranch = 'all';
+var holdsSort   = 'date-asc';
+var selectedIds = [];
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', function() {
   renderSidebar('holds');
-  renderKPIs();
+  renderHoldsKPIs();
   renderHoldsTable();
-  initTabs();
-  initToolbar();
-  initBulkActions();
-  initSelectAll();
+  setupTabs();
+  setupHoldsToolbar();
+  setupBulkButtons();
+  setupSelectAll();
 });
 
-/* ── KPIs ─────────────────────────────────────────────────────────── */
-function renderKPIs() {
-  const holds = getHolds();
-  document.getElementById('kpi-active-holds').textContent = holds.filter(h => h.status === 'pending').length;
-  document.getElementById('kpi-pickup').textContent       = holds.filter(h => h.status === 'ready').length;
-  document.getElementById('kpi-expired').textContent      = holds.filter(h => h.status === 'expired').length;
+// ---- KPI Cards ----
 
-  // Average wait in days
-  const pending = holds.filter(h => h.status === 'pending' && h.placed);
-  if (pending.length) {
-    const avg = pending.reduce((acc, h) => acc + Math.floor((Date.now() - new Date(h.placed)) / 86400000), 0) / pending.length;
-    document.getElementById('kpi-wait').textContent = Math.round(avg) + 'd';
-  } else {
-    document.getElementById('kpi-wait').textContent = '0d';
+function renderHoldsKPIs() {
+  var holds   = getHolds();
+  var pending = 0;
+  var ready   = 0;
+  var expired = 0;
+  var waitSum = 0;
+  var waitCount = 0;
+
+  for (var i = 0; i < holds.length; i++) {
+    var h = holds[i];
+    if (h.status === 'pending')  { pending++; }
+    if (h.status === 'ready')    { ready++; }
+    if (h.status === 'expired')  { expired++; }
+    if (h.status === 'pending' && h.placed) {
+      waitSum += Math.floor((Date.now() - new Date(h.placed)) / 86400000);
+      waitCount++;
+    }
   }
+
+  document.getElementById('kpi-active-holds').textContent = pending;
+  document.getElementById('kpi-pickup').textContent       = ready;
+  document.getElementById('kpi-expired').textContent      = expired;
+  document.getElementById('kpi-wait').textContent         = waitCount > 0 ? Math.round(waitSum / waitCount) + 'd' : '0d';
 }
 
-/* ── Tab Bar ──────────────────────────────────────────────────────── */
-function initTabs() {
-  document.getElementById('holds-tabs').addEventListener('click', e => {
-    const btn = e.target.closest('.tab-btn');
-    if (!btn) return;
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+// ---- Tabs ----
+
+function setupTabs() {
+  var tabBar = document.getElementById('holds-tabs');
+  tabBar.addEventListener('click', function(e) {
+    var btn = e.target;
+    if (!btn.classList.contains('tab-btn')) { return; }
+
+    var allBtns = tabBar.querySelectorAll('.tab-btn');
+    for (var i = 0; i < allBtns.length; i++) {
+      allBtns[i].classList.remove('active');
+    }
     btn.classList.add('active');
-    holdsFilter.tab = btn.dataset.tab;
-    selectedHolds.clear();
+
+    holdsTab    = btn.getAttribute('data-tab');
+    selectedIds = [];
     updateBulkBar();
     renderHoldsTable();
   });
 }
 
-/* ── Toolbar ──────────────────────────────────────────────────────── */
-function initToolbar() {
-  document.getElementById('holds-search').addEventListener('input', e => {
-    holdsFilter.search = e.target.value.toLowerCase();
+// ---- Toolbar ----
+
+function setupHoldsToolbar() {
+  document.getElementById('holds-search').addEventListener('input', function(e) {
+    holdsSearch = e.target.value.toLowerCase();
     renderHoldsTable();
   });
-  document.getElementById('holds-branch').addEventListener('change', e => {
-    holdsFilter.branch = e.target.value;
+
+  document.getElementById('holds-branch').addEventListener('change', function(e) {
+    holdsBranch = e.target.value;
     renderHoldsTable();
   });
-  document.getElementById('holds-sort').addEventListener('change', e => {
-    holdsFilter.sort = e.target.value;
+
+  document.getElementById('holds-sort').addEventListener('change', function(e) {
+    holdsSort = e.target.value;
     renderHoldsTable();
   });
 }
 
-/* ── Bulk Actions ─────────────────────────────────────────────────── */
-function initBulkActions() {
-  document.getElementById('bulk-notify-btn').addEventListener('click', () => {
-    if (!selectedHolds.size) return;
-    selectedHolds.forEach(id => updateHold(id, { status: 'notified' }));
-    showToast(`${selectedHolds.size} patron(s) notified for pickup.`, 'success');
-    logActivity({ icon: '📧', text: `Bulk notify: ${selectedHolds.size} holds`, color: 'blue' });
-    selectedHolds.clear();
+// ---- Bulk Buttons ----
+
+function setupBulkButtons() {
+  document.getElementById('bulk-notify-btn').addEventListener('click', function() {
+    if (selectedIds.length === 0) { return; }
+    for (var i = 0; i < selectedIds.length; i++) {
+      updateHold(selectedIds[i], { status: 'notified' });
+    }
+    showToast(selectedIds.length + ' patron(s) notified for pickup.', 'success');
+    logActivity('📧', 'Bulk notify: ' + selectedIds.length + ' holds');
+    selectedIds = [];
     updateBulkBar();
-    renderKPIs();
+    renderHoldsKPIs();
     renderHoldsTable();
   });
 
-  document.getElementById('bulk-cancel-btn').addEventListener('click', () => {
-    if (!selectedHolds.size) return;
-    if (!confirm(`Cancel ${selectedHolds.size} selected hold(s)?`)) return;
-    removeHolds([...selectedHolds]);
-    showToast(`${selectedHolds.size} hold(s) cancelled.`, 'warning');
-    logActivity({ icon: '✕', text: `Bulk cancel: ${selectedHolds.size} holds`, color: 'red' });
-    selectedHolds.clear();
+  document.getElementById('bulk-cancel-btn').addEventListener('click', function() {
+    if (selectedIds.length === 0) { return; }
+    if (!confirm('Cancel ' + selectedIds.length + ' selected hold(s)?')) { return; }
+    removeHolds(selectedIds);
+    showToast(selectedIds.length + ' hold(s) cancelled.', 'warning');
+    logActivity('✕', 'Bulk cancel: ' + selectedIds.length + ' holds');
+    selectedIds = [];
     updateBulkBar();
-    renderKPIs();
+    renderHoldsKPIs();
     renderHoldsTable();
   });
 
-  document.getElementById('bulk-clear-btn').addEventListener('click', () => {
-    selectedHolds.clear();
+  document.getElementById('bulk-clear-btn').addEventListener('click', function() {
+    selectedIds = [];
     updateBulkBar();
-    document.querySelectorAll('.hold-row-cb').forEach(cb => cb.checked = false);
+    var checkboxes = document.querySelectorAll('.hold-row-cb');
+    for (var i = 0; i < checkboxes.length; i++) {
+      checkboxes[i].checked = false;
+    }
     document.getElementById('select-all-holds').checked = false;
   });
 }
 
-function initSelectAll() {
-  document.getElementById('select-all-holds').addEventListener('change', e => {
-    const rows = getFilteredHolds();
-    rows.forEach(h => e.target.checked ? selectedHolds.add(h.id) : selectedHolds.delete(h.id));
-    document.querySelectorAll('.hold-row-cb').forEach(cb => cb.checked = e.target.checked);
+// ---- Select All ----
+
+function setupSelectAll() {
+  document.getElementById('select-all-holds').addEventListener('change', function(e) {
+    var rows = getFilteredHolds();
+    selectedIds = [];
+    if (e.target.checked) {
+      for (var i = 0; i < rows.length; i++) {
+        selectedIds.push(rows[i].id);
+      }
+    }
+    var checkboxes = document.querySelectorAll('.hold-row-cb');
+    for (var j = 0; j < checkboxes.length; j++) {
+      checkboxes[j].checked = e.target.checked;
+    }
     updateBulkBar();
   });
 }
 
 function updateBulkBar() {
-  const bar = document.getElementById('holds-bulk-bar');
-  if (selectedHolds.size > 0) {
+  var bar = document.getElementById('holds-bulk-bar');
+  if (selectedIds.length > 0) {
     bar.classList.add('visible');
-    document.getElementById('bulk-count-label').textContent = `${selectedHolds.size} selected`;
+    document.getElementById('bulk-count-label').textContent = selectedIds.length + ' selected';
   } else {
     bar.classList.remove('visible');
   }
 }
 
-/* ── Filtered Holds ───────────────────────────────────────────────── */
-function getFilteredHolds() {
-  let holds = getHolds();
+// ---- Filtered Holds ----
 
-  if (holdsFilter.tab !== 'all') holds = holds.filter(h => h.status === holdsFilter.tab);
-  if (holdsFilter.branch !== 'all') holds = holds.filter(h => h.branch === holdsFilter.branch);
-  if (holdsFilter.search) {
-    holds = holds.filter(h =>
-      h.patron.toLowerCase().includes(holdsFilter.search) ||
-      h.title.toLowerCase().includes(holdsFilter.search) ||
-      h.id.toLowerCase().includes(holdsFilter.search)
-    );
+function getFilteredHolds() {
+  var holds    = getHolds();
+  var filtered = [];
+
+  for (var i = 0; i < holds.length; i++) {
+    var h = holds[i];
+
+    if (holdsTab !== 'all' && h.status !== holdsTab) { continue; }
+    if (holdsBranch !== 'all' && h.branch !== holdsBranch) { continue; }
+
+    if (holdsSearch) {
+      var haystack = (h.patron + ' ' + h.title + ' ' + h.id).toLowerCase();
+      if (haystack.indexOf(holdsSearch) === -1) { continue; }
+    }
+
+    filtered.push(h);
   }
 
   // Sort
-  holds = [...holds].sort((a, b) => {
-    switch (holdsFilter.sort) {
-      case 'date-asc':  return new Date(a.placed) - new Date(b.placed);
-      case 'date-desc': return new Date(b.placed) - new Date(a.placed);
-      case 'patron':    return a.patron.localeCompare(b.patron);
-      case 'title':     return a.title.localeCompare(b.title);
-      default:          return 0;
-    }
+  filtered.sort(function(a, b) {
+    if (holdsSort === 'date-asc')  { return new Date(a.placed) - new Date(b.placed); }
+    if (holdsSort === 'date-desc') { return new Date(b.placed) - new Date(a.placed); }
+    if (holdsSort === 'patron')    { return a.patron.localeCompare(b.patron); }
+    if (holdsSort === 'title')     { return a.title.localeCompare(b.title); }
+    return 0;
   });
 
-  return holds;
+  return filtered;
 }
 
-/* ── Table Render ─────────────────────────────────────────────────── */
+// ---- Holds Table ----
+
 function renderHoldsTable() {
-  const tbody  = document.getElementById('holds-table-body');
-  const badge  = document.getElementById('holds-table-count');
-  const countL = document.getElementById('holds-count-label');
-  const holds  = getFilteredHolds();
+  var tbody  = document.getElementById('holds-table-body');
+  var badge  = document.getElementById('holds-table-count');
+  var countL = document.getElementById('holds-count-label');
+  var holds  = getFilteredHolds();
 
-  badge.textContent  = `${holds.length} holds`;
-  countL.textContent = `${holds.length} result${holds.length !== 1 ? 's' : ''}`;
+  badge.textContent  = holds.length + ' holds';
+  countL.textContent = holds.length + ' result' + (holds.length !== 1 ? 's' : '');
 
-  if (!holds.length) {
-    tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;color:var(--text-3);padding:2rem;">No holds found.</td></tr>`;
+  if (holds.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:#94a3b8;padding:2rem;">No holds found.</td></tr>';
     return;
   }
 
-  tbody.innerHTML = holds.map(h => `
-    <tr>
-      <td><input type="checkbox" class="hold-row-cb" data-id="${h.id}" ${selectedHolds.has(h.id) ? 'checked' : ''} /></td>
-      <td><code style="font-size:.78rem;color:var(--text-2);">${h.id}</code></td>
-      <td>${escHtml(h.patron)}</td>
-      <td>${escHtml(h.title)}</td>
-      <td><span class="badge badge-gray">${branchLabel(h.branch)}</span></td>
-      <td>${formatDate(h.placed)}</td>
-      <td>${formatDate(h.expires)}</td>
-      <td><span class="badge ${holdStatusBadge(h.status)}">${h.status}</span></td>
-      <td>
-        <div style="display:flex;gap:.35rem;flex-wrap:wrap;">
-          ${h.status === 'pending' ? `<button class="btn btn-primary btn-xs notify-btn" data-id="${h.id}">📧 Notify</button>` : ''}
-          ${h.status === 'ready'   ? `<button class="btn btn-success btn-xs checkout-hold-btn" data-id="${h.id}">✓ Checkout</button>` : ''}
-          ${['pending','ready','notified'].includes(h.status) ? `<button class="btn btn-danger btn-xs cancel-hold-btn" data-id="${h.id}">✕ Cancel</button>` : ''}
-          ${h.status === 'expired' || h.status === 'cancelled' ? `<button class="btn btn-ghost btn-xs delete-hold-btn" data-id="${h.id}">🗑 Delete</button>` : ''}
-        </div>
-      </td>
-    </tr>`).join('');
+  var html = '';
+  for (var i = 0; i < holds.length; i++) {
+    var h        = holds[i];
+    var checked  = selectedIds.indexOf(h.id) !== -1 ? 'checked' : '';
+    var badge2   = getHoldBadge(h.status);
+    var actions  = '';
 
-  // Row checkbox sync
-  tbody.querySelectorAll('.hold-row-cb').forEach(cb => {
-    cb.addEventListener('change', e => {
-      const id = cb.dataset.id;
-      e.target.checked ? selectedHolds.add(id) : selectedHolds.delete(id);
+    if (h.status === 'pending') {
+      actions += '<button class="btn btn-primary btn-xs notify-btn" data-id="' + h.id + '">📧 Notify</button> ';
+    }
+    if (h.status === 'ready') {
+      actions += '<button class="btn btn-success btn-xs checkout-hold-btn" data-id="' + h.id + '">✓ Checkout</button> ';
+    }
+    if (h.status === 'pending' || h.status === 'ready' || h.status === 'notified') {
+      actions += '<button class="btn btn-danger btn-xs cancel-hold-btn" data-id="' + h.id + '">✕ Cancel</button>';
+    }
+    if (h.status === 'expired' || h.status === 'cancelled') {
+      actions += '<button class="btn btn-ghost btn-xs delete-hold-btn" data-id="' + h.id + '">🗑 Delete</button>';
+    }
+
+    html += '<tr>';
+    html += '<td><input type="checkbox" class="hold-row-cb" data-id="' + h.id + '" ' + checked + ' /></td>';
+    html += '<td><code style="font-size:.78rem;color:#475569;">' + h.id + '</code></td>';
+    html += '<td>' + escHtml(h.patron) + '</td>';
+    html += '<td>' + escHtml(h.title) + '</td>';
+    html += '<td><span class="badge badge-gray">' + getBranchLabel(h.branch) + '</span></td>';
+    html += '<td>' + formatDate(h.placed) + '</td>';
+    html += '<td>' + formatDate(h.expires) + '</td>';
+    html += '<td><span class="badge ' + badge2 + '">' + h.status + '</span></td>';
+    html += '<td><div style="display:flex;gap:.35rem;flex-wrap:wrap;">' + actions + '</div></td>';
+    html += '</tr>';
+  }
+
+  tbody.innerHTML = html;
+
+  // Row checkboxes
+  var checkboxes = tbody.querySelectorAll('.hold-row-cb');
+  for (var c = 0; c < checkboxes.length; c++) {
+    checkboxes[c].addEventListener('change', function(e) {
+      var id = this.getAttribute('data-id');
+      if (e.target.checked) {
+        if (selectedIds.indexOf(id) === -1) { selectedIds.push(id); }
+      } else {
+        var idx = selectedIds.indexOf(id);
+        if (idx !== -1) { selectedIds.splice(idx, 1); }
+      }
       updateBulkBar();
-      document.getElementById('select-all-holds').checked = getFilteredHolds().every(h => selectedHolds.has(h.id));
+      var allRows  = getFilteredHolds();
+      var allCheck = allRows.length > 0 && selectedIds.length === allRows.length;
+      document.getElementById('select-all-holds').checked = allCheck;
     });
-  });
+  }
 
   // Notify single
-  tbody.querySelectorAll('.notify-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      updateHold(btn.dataset.id, { status: 'notified' });
+  var notifyBtns = tbody.querySelectorAll('.notify-btn');
+  for (var n = 0; n < notifyBtns.length; n++) {
+    notifyBtns[n].addEventListener('click', function() {
+      updateHold(this.getAttribute('data-id'), { status: 'notified' });
       showToast('Patron notified for pickup.', 'success');
-      renderKPIs(); renderHoldsTable();
+      renderHoldsKPIs();
+      renderHoldsTable();
     });
-  });
+  }
 
-  // Checkout hold (convert to circulation)
-  tbody.querySelectorAll('.checkout-hold-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const hold = getHolds().find(h => h.id === btn.dataset.id);
-      if (!hold) return;
-      addCirculationLog({ patron: hold.patron, book: hold.title, action: 'Checkout', issued: today(), due: daysFromNow(14), status: 'active' });
+  // Checkout hold
+  var checkoutBtns = tbody.querySelectorAll('.checkout-hold-btn');
+  for (var ch = 0; ch < checkoutBtns.length; ch++) {
+    checkoutBtns[ch].addEventListener('click', function() {
+      var id   = this.getAttribute('data-id');
+      var hold = null;
+      var all  = getHolds();
+      for (var i = 0; i < all.length; i++) {
+        if (all[i].id === id) { hold = all[i]; break; }
+      }
+      if (!hold) { return; }
+      addCirculationLog({
+        patron: hold.patron,
+        book:   hold.title,
+        action: 'Checkout',
+        issued: today(),
+        due:    daysFromNow(14),
+        status: 'active'
+      });
       removeHolds([hold.id]);
-      showToast(`"${hold.title}" checked out from hold for ${hold.patron}.`, 'success');
-      renderKPIs(); renderHoldsTable();
+      showToast('"' + hold.title + '" checked out for ' + hold.patron + '.', 'success');
+      renderHoldsKPIs();
+      renderHoldsTable();
     });
-  });
+  }
 
   // Cancel single
-  tbody.querySelectorAll('.cancel-hold-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      updateHold(btn.dataset.id, { status: 'cancelled' });
+  var cancelBtns = tbody.querySelectorAll('.cancel-hold-btn');
+  for (var ca = 0; ca < cancelBtns.length; ca++) {
+    cancelBtns[ca].addEventListener('click', function() {
+      updateHold(this.getAttribute('data-id'), { status: 'cancelled' });
       showToast('Hold cancelled.', 'warning');
-      renderKPIs(); renderHoldsTable();
+      renderHoldsKPIs();
+      renderHoldsTable();
     });
-  });
+  }
 
   // Delete
-  tbody.querySelectorAll('.delete-hold-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      removeHolds([btn.dataset.id]);
-      showToast('Hold record deleted.', 'success');
-      renderKPIs(); renderHoldsTable();
+  var deleteBtns = tbody.querySelectorAll('.delete-hold-btn');
+  for (var d = 0; d < deleteBtns.length; d++) {
+    deleteBtns[d].addEventListener('click', function() {
+      removeHolds([this.getAttribute('data-id')]);
+      showToast('Hold deleted.', 'success');
+      renderHoldsKPIs();
+      renderHoldsTable();
     });
-  });
+  }
 }
 
-/* ── Helpers ─────────────────────────────────────────────────────── */
-function holdStatusBadge(s) {
-  const map = { pending: 'badge-amber', ready: 'badge-green', notified: 'badge-blue', expired: 'badge-red', cancelled: 'badge-gray' };
-  return map[s] || 'badge-gray';
+// ---- Helpers ----
+
+function getHoldBadge(status) {
+  if (status === 'pending')   { return 'badge-amber'; }
+  if (status === 'ready')     { return 'badge-green'; }
+  if (status === 'notified')  { return 'badge-blue'; }
+  if (status === 'expired')   { return 'badge-red'; }
+  return 'badge-gray';
 }
-function branchLabel(b) {
-  const map = { main: 'Main', north: 'North', south: 'South', digital: 'Digital' };
-  return map[b] || b;
+
+function getBranchLabel(branch) {
+  if (branch === 'main')    { return 'Main'; }
+  if (branch === 'north')   { return 'North'; }
+  if (branch === 'south')   { return 'South'; }
+  if (branch === 'digital') { return 'Digital'; }
+  return branch;
 }
+
 function escHtml(str) {
-  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 }
