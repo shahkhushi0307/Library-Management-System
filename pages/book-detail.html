@@ -8,11 +8,32 @@
   <link rel="stylesheet" href="../css/catalog-library.css" />
 </head>
 <body>
-  <header id="navbar"></header>
+  <header id="navbar" class="bv-navbar">
+    <div class="bv-nav-inner">
+      <a href="../index.html" class="bv-brand">
+        <span class="bv-brand-icon">BV</span>
+        <span>BookVault</span>
+      </a>
+      <nav class="bv-nav-links" aria-label="Primary">
+        <a href="../index.html" class="bv-nav-link">Home</a>
+        <a href="catalog.html" class="bv-nav-link active">Catalog</a>
+        <a href="my-library.html" class="bv-nav-link">My Library</a>
+      </nav>
+      <div class="bv-nav-user">
+        <span>Sumit Tiwari</span>
+        <span class="bv-avatar">ST</span>
+      </div>
+    </div>
+  </header>
 
-  <main id="app"></main>
+  <main id="app" class="bv-container">
+    <nav id="detail-breadcrumb" class="bv-breadcrumb" aria-label="Breadcrumb"></nav>
+    <div id="detail-content"></div>
+  </main>
 
-  <footer id="footer"></footer>
+  <footer id="footer" class="bv-footer">
+    BookVault Library Management System — Patron Portal
+  </footer>
 
   <script src="../js/storage.js"></script>
   <script src="../js/books-data.js"></script>
