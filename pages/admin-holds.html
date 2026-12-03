@@ -4,13 +4,142 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BookVault Admin — Holds Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/styles.css" />
   <link rel="stylesheet" href="../css/admin.css" />
 </head>
 <body>
+
   <aside id="admin-sidebar"></aside>
 
-  <main id="app"></main>
+  <main id="app">
+
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Holds &amp; Reservations</h1>
+        <p class="page-subtitle">Manage the hold queue, notify patrons, and cancel expired holds.</p>
+      </div>
+    </div>
+
+    <div class="page-body">
+
+      <!-- KPI Row -->
+      <div class="kpi-row">
+
+        <div class="kpi-card indigo">
+          <div class="kpi-top">
+            <span class="kpi-label">Active Holds</span>
+            <div class="kpi-icon-wrap indigo">🔖</div>
+          </div>
+          <div class="kpi-value" id="kpi-active-holds">0</div>
+          <div class="kpi-change up">↑ 4 since yesterday</div>
+        </div>
+
+        <div class="kpi-card green">
+          <div class="kpi-top">
+            <span class="kpi-label">Ready for Pickup</span>
+            <div class="kpi-icon-wrap green">✅</div>
+          </div>
+          <div class="kpi-value" id="kpi-pickup">0</div>
+          <div class="kpi-change up">↑ 2 notified today</div>
+        </div>
+
+        <div class="kpi-card red">
+          <div class="kpi-top">
+            <span class="kpi-label">Expired Holds</span>
+            <div class="kpi-icon-wrap red">⏰</div>
+          </div>
+          <div class="kpi-value" id="kpi-expired">0</div>
+          <div class="kpi-change down">↑ 1 expired today</div>
+        </div>
+
+        <div class="kpi-card amber">
+          <div class="kpi-top">
+            <span class="kpi-label">Avg. Wait Time</span>
+            <div class="kpi-icon-wrap amber">📅</div>
+          </div>
+          <div class="kpi-value" id="kpi-wait">0d</div>
+          <div class="kpi-change">Days in queue</div>
+        </div>
+
+      </div><!-- /kpi-row -->
+
+      <!-- Toolbar -->
+      <div class="toolbar">
+        <div class="search-wrap">
+          <span class="s-icon">🔍</span>
+          <input type="text" id="holds-search" placeholder="Search patron or title…" />
+        </div>
+        <select class="f-select" id="holds-branch">
+          <option value="all">All Branches</option>
+          <option value="main">Main Library</option>
+          <option value="north">North Branch</option>
+          <option value="south">South Branch</option>
+          <option value="digital">Digital / E-Library</option>
+        </select>
+        <select class="f-select" id="holds-sort">
+          <option value="date-asc">Date Placed (Oldest)</option>
+          <option value="date-desc">Date Placed (Newest)</option>
+          <option value="patron">Patron A–Z</option>
+          <option value="title">Title A–Z</option>
+        </select>
+        <span id="holds-count-label" style="margin-left:auto;font-size:.8rem;color:var(--t3);"></span>
+      </div>
+
+      <!-- Status Tabs -->
+      <div class="tab-bar" id="holds-tabs">
+        <button class="tab-btn active" data-tab="all">All</button>
+        <button class="tab-btn" data-tab="pending">Pending</button>
+        <button class="tab-btn" data-tab="ready">Ready for Pickup</button>
+        <button class="tab-btn" data-tab="notified">Notified</button>
+        <button class="tab-btn" data-tab="expired">Expired</button>
+        <button class="tab-btn" data-tab="cancelled">Cancelled</button>
+      </div>
+
+      <!-- Bulk Bar -->
+      <div class="bulk-bar" id="holds-bulk-bar">
+        <span class="bulk-count" id="bulk-count-label">0 selected</span>
+        <button class="btn btn-primary btn-sm" id="bulk-notify-btn">📧 Notify Patrons</button>
+        <button class="btn btn-danger btn-sm"  id="bulk-cancel-btn">✕ Cancel Holds</button>
+        <button class="btn btn-ghost btn-sm"   id="bulk-clear-btn">Clear Selection</button>
+      </div>
+
+      <!-- Hold Queue Table -->
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">
+            <span class="card-title-icon">🔖</span> Hold Queue
+          </div>
+          <span class="badge badge-indigo" id="holds-table-count">0 holds</span>
+        </div>
+        <div class="card-body-flush">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:36px;"><input type="checkbox" id="select-all-holds" title="Select all" /></th>
+                  <th>Hold #</th>
+                  <th>Patron</th>
+                  <th>Title</th>
+                  <th>Branch</th>
+                  <th>Placed</th>
+                  <th>Expires</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="holds-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /page-body -->
+  </main>
+
+  <div id="toast-container"></div>
 
   <script src="../js/storage.js"></script>
   <script src="../js/books-data.js"></script>

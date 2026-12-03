@@ -4,16 +4,249 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BookVault Admin — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/styles.css" />
   <link rel="stylesheet" href="../css/admin.css" />
 </head>
 <body>
+
   <aside id="admin-sidebar"></aside>
 
-  <main id="app"></main>
+  <main id="app">
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Dashboard</h1>
+        <p class="page-subtitle" id="dash-date">Welcome back, Admin</p>
+      </div>
+      <div class="page-actions">
+        <a href="admin-circulation.html" class="btn btn-primary">+ Checkout Book</a>
+        <a href="admin-reports.html"     class="btn btn-ghost">View Reports</a>
+      </div>
+    </div>
+
+    <div class="page-body">
+
+      <!-- KPI Row -->
+      <div class="kpi-row">
+
+        <div class="kpi-card indigo">
+          <div class="kpi-top">
+            <span class="kpi-label">Total Books</span>
+            <div class="kpi-icon-wrap indigo">📚</div>
+          </div>
+          <div class="kpi-value" id="kpi-books">1,248</div>
+          <div class="kpi-change up">↑ 12 added this month</div>
+        </div>
+
+        <div class="kpi-card green">
+          <div class="kpi-top">
+            <span class="kpi-label">Active Borrowers</span>
+            <div class="kpi-icon-wrap green">👥</div>
+          </div>
+          <div class="kpi-value" id="kpi-borrowers">0</div>
+          <div class="kpi-change up">↑ 5 new this week</div>
+        </div>
+
+        <div class="kpi-card red">
+          <div class="kpi-top">
+            <span class="kpi-label">Overdue Items</span>
+            <div class="kpi-icon-wrap red">⚠️</div>
+          </div>
+          <div class="kpi-value" id="kpi-overdue">0</div>
+          <div class="kpi-change down">↑ 3 from yesterday</div>
+        </div>
+
+        <div class="kpi-card blue">
+          <div class="kpi-top">
+            <span class="kpi-label">E-Books Catalog</span>
+            <div class="kpi-icon-wrap blue">💻</div>
+          </div>
+          <div class="kpi-value" id="kpi-ebooks">0</div>
+          <div class="kpi-change up">↑ 2 published today</div>
+        </div>
+
+      </div><!-- /kpi-row -->
+
+      <!-- Row 2: Quick Tasks + Recent Activity -->
+      <div class="two-col">
+
+        <!-- Quick Tasks -->
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">
+              <span class="card-title-icon">⚡</span> Quick Tasks
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="qt-grid">
+              <a href="admin-circulation.html#checkout" class="qt-btn">
+                <span class="qt-icon">📖</span> Checkout
+              </a>
+              <a href="admin-circulation.html#return" class="qt-btn">
+                <span class="qt-icon">↩️</span> Return
+              </a>
+              <a href="admin-circulation.html#renew" class="qt-btn">
+                <span class="qt-icon">🔄</span> Renew
+              </a>
+              <a href="admin-holds.html" class="qt-btn">
+                <span class="qt-icon">🔖</span> Holds
+              </a>
+              <a href="admin-ebooks.html" class="qt-btn">
+                <span class="qt-icon">📤</span> Upload
+              </a>
+              <a href="admin-reports.html" class="qt-btn">
+                <span class="qt-icon">📊</span> Reports
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">
+              <span class="card-title-icon">🕐</span> Recent Activity
+            </div>
+            <button class="btn btn-ghost btn-sm" id="clear-act-btn">Clear</button>
+          </div>
+          <div class="card-body" style="padding-top:8px;max-height:300px;overflow-y:auto;">
+            <div class="act-feed" id="activity-feed"></div>
+          </div>
+        </div>
+
+      </div><!-- /two-col -->
+
+      <!-- Circulation Summary Table -->
+      <div class="card mt-20">
+        <div class="card-head">
+          <div class="card-title">
+            <span class="card-title-icon">📋</span> Today's Circulation
+          </div>
+          <a href="admin-circulation.html" class="btn btn-ghost btn-sm">View All →</a>
+        </div>
+        <div class="card-body-flush">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Patron</th>
+                  <th>Book</th>
+                  <th>Action</th>
+                  <th>Time</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="dash-circ-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /page-body -->
+  </main>
+
+  <div id="toast-container"></div>
 
   <script src="../js/storage.js"></script>
   <script src="../js/books-data.js"></script>
   <script src="../js/app.js"></script>
+  <script>
+  document.addEventListener('DOMContentLoaded', function() {
+    renderSidebar('dashboard');
+
+    // Date greeting
+    var days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    var now  = new Date();
+    var dateStr = days[now.getDay()] + ', ' + now.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+    document.getElementById('dash-date').textContent = 'Welcome back, Admin · ' + dateStr;
+
+    loadKPIs();
+    loadActivityFeed();
+    loadCircTable();
+
+    document.getElementById('clear-act-btn').addEventListener('click', function() {
+      clearActivityLog();
+      loadActivityFeed();
+      showToast('Activity log cleared.', 'success');
+    });
+  });
+
+  function loadKPIs() {
+    var circ    = getCirculationLogs();
+    var ebooks  = getEbooks();
+    var patrons = getPatrons();
+    var active  = 0;
+    var overdue = 0;
+    var pub     = 0;
+
+    for (var i = 0; i < patrons.length; i++) {
+      if (patrons[i].active) { active++; }
+    }
+    for (var j = 0; j < circ.length; j++) {
+      if (circ[j].status === 'overdue') { overdue++; }
+    }
+    for (var k = 0; k < ebooks.length; k++) {
+      if (ebooks[k].status === 'published') { pub++; }
+    }
+
+    document.getElementById('kpi-books').textContent    = getTotalBooks().toLocaleString();
+    document.getElementById('kpi-borrowers').textContent = active;
+    document.getElementById('kpi-overdue').textContent   = overdue;
+    document.getElementById('kpi-ebooks').textContent    = pub;
+  }
+
+  function loadActivityFeed() {
+    var feed = document.getElementById('activity-feed');
+    var logs = getActivityLog();
+    if (logs.length === 0) {
+      feed.innerHTML = '<div class="empty-state"><div class="empty-icon">📭</div>No recent activity.</div>';
+      return;
+    }
+    var html = '';
+    var show = logs.length > 12 ? 12 : logs.length;
+    for (var i = 0; i < show; i++) {
+      html += '<div class="act-item">';
+      html += '<div class="act-dot">' + (logs[i].icon || '📌') + '</div>';
+      html += '<div class="act-body">';
+      html += '<div class="act-text">' + logs[i].text + '</div>';
+      html += '<div class="act-time">' + formatTime(logs[i].time) + '</div>';
+      html += '</div></div>';
+    }
+    feed.innerHTML = html;
+  }
+
+  function loadCircTable() {
+    var tbody = document.getElementById('dash-circ-body');
+    var circ  = getCirculationLogs();
+    if (circ.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="5" class="empty-state">No circulation records.</td></tr>';
+      return;
+    }
+    var rows = circ.slice(0, 8);
+    var html = '';
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      html += '<tr>';
+      html += '<td class="td-strong">' + r.patron + '</td>';
+      html += '<td>' + r.book + '</td>';
+      html += '<td>' + r.action + '</td>';
+      html += '<td class="td-muted">' + formatTime(r.time || r.issued) + '</td>';
+      html += '<td><span class="badge ' + circBadge(r.status) + '">' + r.status + '</span></td>';
+      html += '</tr>';
+    }
+    tbody.innerHTML = html;
+  }
+
+  function circBadge(s) {
+    if (s === 'active')   { return 'badge-green'; }
+    if (s === 'overdue')  { return 'badge-red'; }
+    if (s === 'renewed')  { return 'badge-blue'; }
+    return 'badge-gray';
+  }
+  </script>
 </body>
 </html>

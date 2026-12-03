@@ -4,13 +4,172 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BookVault Admin — E-Book Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/styles.css" />
   <link rel="stylesheet" href="../css/admin.css" />
 </head>
 <body>
+
   <aside id="admin-sidebar"></aside>
 
-  <main id="app"></main>
+  <main id="app">
+
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">E-Book Management</h1>
+        <p class="page-subtitle">Publish, manage, and configure the digital catalog.</p>
+      </div>
+      <div class="page-actions">
+        <button class="btn btn-primary" id="show-upload-btn">+ Upload E-Book</button>
+      </div>
+    </div>
+
+    <div class="page-body">
+
+      <!-- Upload Panel (hidden by default) -->
+      <div class="card" id="upload-panel" style="display:none;margin-bottom:24px;">
+        <div class="card-head">
+          <div class="card-title">
+            <span class="card-title-icon">📤</span> Upload E-Book &amp; Metadata
+          </div>
+          <button class="btn btn-ghost btn-sm" id="close-upload-btn">✕ Close</button>
+        </div>
+        <div class="card-body">
+          <form id="ebook-upload-form">
+            <div class="two-col" style="gap:24px;">
+
+              <!-- Drop Zone -->
+              <div>
+                <div class="drop-zone" id="drop-zone">
+                  <span class="dz-icon">📂</span>
+                  <div class="dz-title">Drag &amp; drop your file here</div>
+                  <div class="dz-sub">Supports <strong>PDF</strong> and <strong>EPUB</strong> — or <span class="dz-link" id="browse-link">browse to upload</span></div>
+                  <input type="file" id="ebook-file-input" accept=".pdf,.epub" />
+                </div>
+                <div class="file-preview" id="file-preview" style="display:none;">
+                  <span>📄</span>
+                  <span class="fp-name" id="file-name"></span>
+                  <button type="button" class="btn btn-ghost btn-xs" id="remove-file-btn">✕</button>
+                </div>
+              </div>
+
+              <!-- Metadata -->
+              <div class="form-stack">
+                <div class="form-grid-2">
+                  <div class="form-row">
+                    <label>Title *</label>
+                    <input class="form-control" id="eb-title" placeholder="Book title" required />
+                  </div>
+                  <div class="form-row">
+                    <label>Author(s) *</label>
+                    <input class="form-control" id="eb-author" placeholder="e.g. James Clear" required />
+                  </div>
+                  <div class="form-row">
+                    <label>Genre / Category</label>
+                    <select class="form-control" id="eb-genre">
+                      <option value="Fiction">Fiction</option>
+                      <option value="Non-Fiction">Non-Fiction</option>
+                      <option value="Science">Science</option>
+                      <option value="History">History</option>
+                      <option value="Technology">Technology</option>
+                      <option value="Biography">Biography</option>
+                      <option value="Children">Children</option>
+                      <option value="Other">Other</option>
+                    </select>
+                  </div>
+                  <div class="form-row">
+                    <label>ISBN</label>
+                    <input class="form-control" id="eb-isbn" placeholder="978-x-xxx-xxxxx-x" />
+                  </div>
+                  <div class="form-row">
+                    <label>Available Copies</label>
+                    <input class="form-control" type="number" id="eb-copies" value="1" min="1" max="999" />
+                  </div>
+                  <div class="form-row">
+                    <label>Loan Period</label>
+                    <select class="form-control" id="eb-loan">
+                      <option value="7">7 days</option>
+                      <option value="14" selected>14 days</option>
+                      <option value="21">21 days</option>
+                      <option value="30">30 days</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <label>Description</label>
+                  <textarea class="form-control" id="eb-description" placeholder="Brief summary…"></textarea>
+                </div>
+              </div>
+
+            </div><!-- /two-col -->
+
+            <div class="divider"></div>
+
+            <!-- Publish Toggle -->
+            <div class="toggle-row">
+              <div>
+                <div class="toggle-label">Publish Immediately</div>
+                <div class="toggle-desc">Toggle off to save as draft.</div>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" id="eb-publish-toggle" checked />
+                <span class="toggle-track"></span>
+              </label>
+            </div>
+
+            <div style="display:flex;gap:10px;margin-top:16px;">
+              <button type="submit" class="btn btn-primary" id="upload-submit-btn">📤 Upload &amp; Publish</button>
+              <button type="button" class="btn btn-ghost"   id="save-draft-btn">Save as Draft</button>
+            </div>
+          </form>
+        </div>
+      </div><!-- /upload-panel -->
+
+      <!-- Digital Catalog -->
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">
+            <span class="card-title-icon">📚</span> Digital Catalog
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <div class="search-wrap">
+              <span class="s-icon">🔍</span>
+              <input type="text" id="ebook-search" placeholder="Search title, author, genre…" />
+            </div>
+            <select class="f-select" id="ebook-status-filter">
+              <option value="all">All Status</option>
+              <option value="published">Published</option>
+              <option value="draft">Draft</option>
+            </select>
+          </div>
+        </div>
+        <div class="card-body-flush">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Cover</th>
+                  <th>Title / Author</th>
+                  <th>Genre</th>
+                  <th>Status</th>
+                  <th>Downloads</th>
+                  <th>Copies</th>
+                  <th>Loan Period</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="ebook-catalog-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /page-body -->
+  </main>
+
+  <div id="toast-container"></div>
 
   <script src="../js/storage.js"></script>
   <script src="../js/books-data.js"></script>

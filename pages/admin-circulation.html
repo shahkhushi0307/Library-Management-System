@@ -4,13 +4,158 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BookVault Admin — Circulation Desk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/styles.css" />
   <link rel="stylesheet" href="../css/admin.css" />
 </head>
 <body>
+
   <aside id="admin-sidebar"></aside>
 
-  <main id="app"></main>
+  <main id="app">
+
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Circulation Desk</h1>
+        <p class="page-subtitle">Issue, return, and renew books — monitor all active loans.</p>
+      </div>
+    </div>
+
+    <div class="page-body">
+
+      <!-- Scan Bar -->
+      <div class="scan-bar">
+        <span class="scan-bar-icon">🔍</span>
+        <input type="text" id="barcode-input" placeholder="Scan or type a book barcode / ISBN and press Enter…" autocomplete="off" />
+        <button class="btn btn-primary" id="scan-btn">Scan Barcode</button>
+      </div>
+
+      <!-- 3-Column Action Cards -->
+      <div class="action-grid">
+
+        <!-- Issue / Checkout -->
+        <div class="action-card" id="checkout">
+          <div class="action-card-icon ac-indigo">📖</div>
+          <h3>Issue Book (Checkout)</h3>
+          <p>Check out a book to a registered patron.</p>
+          <form id="checkout-form" class="form-stack">
+            <div class="form-row">
+              <label>Patron ID or Name</label>
+              <input class="form-control" id="co-patron" placeholder="e.g. P-001 or Alice Johnson" required />
+            </div>
+            <div class="form-row">
+              <label>Book ISBN / Barcode</label>
+              <input class="form-control" id="co-book" placeholder="e.g. 978-0-06-112008-4" required />
+            </div>
+            <div class="form-row">
+              <label>Due Date</label>
+              <input class="form-control" type="date" id="co-due" required />
+            </div>
+            <button type="submit" class="btn btn-primary">Issue Book</button>
+          </form>
+        </div>
+
+        <!-- Process Return -->
+        <div class="action-card" id="return">
+          <div class="action-card-icon ac-green">↩️</div>
+          <h3>Process Return</h3>
+          <p>Record a returned book and update availability.</p>
+          <form id="return-form" class="form-stack">
+            <div class="form-row">
+              <label>Book ISBN / Barcode</label>
+              <input class="form-control" id="ret-book" placeholder="Scan or type barcode" required />
+            </div>
+            <div class="form-row">
+              <label>Condition</label>
+              <select class="form-control" id="ret-condition">
+                <option value="good">Good</option>
+                <option value="fair">Fair</option>
+                <option value="damaged">Damaged</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label>Notes (optional)</label>
+              <input class="form-control" id="ret-notes" placeholder="Any remarks…" />
+            </div>
+            <button type="submit" class="btn btn-success">Process Return</button>
+          </form>
+        </div>
+
+        <!-- Renew Checkout -->
+        <div class="action-card" id="renew">
+          <div class="action-card-icon ac-blue">🔄</div>
+          <h3>Renew Checkout</h3>
+          <p>Extend a patron's current loan period.</p>
+          <form id="renew-form" class="form-stack">
+            <div class="form-row">
+              <label>Patron ID or Name</label>
+              <input class="form-control" id="ren-patron" placeholder="e.g. P-001" required />
+            </div>
+            <div class="form-row">
+              <label>Book ISBN / Barcode</label>
+              <input class="form-control" id="ren-book" placeholder="Scan or type barcode" required />
+            </div>
+            <div class="form-row">
+              <label>Extend By</label>
+              <select class="form-control" id="ren-extend">
+                <option value="7">7 days</option>
+                <option value="14" selected>14 days</option>
+                <option value="21">21 days</option>
+                <option value="30">30 days</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-info">Renew Checkout</button>
+          </form>
+        </div>
+
+      </div><!-- /action-grid -->
+
+      <!-- Circulation Logs Table -->
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">
+            <span class="card-title-icon">📋</span> Active Circulation Logs
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <div class="search-wrap">
+              <span class="s-icon">🔍</span>
+              <input type="text" id="circ-search" placeholder="Search patron or book…" />
+            </div>
+            <select class="f-select" id="circ-status-filter">
+              <option value="all">All Status</option>
+              <option value="active">Active</option>
+              <option value="overdue">Overdue</option>
+              <option value="returned">Returned</option>
+              <option value="renewed">Renewed</option>
+            </select>
+          </div>
+        </div>
+        <div class="card-body-flush">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Loan ID</th>
+                  <th>Patron</th>
+                  <th>Book</th>
+                  <th>Issued</th>
+                  <th>Due Date</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="circ-logs-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /page-body -->
+  </main>
+
+  <div id="toast-container"></div>
 
   <script src="../js/storage.js"></script>
   <script src="../js/books-data.js"></script>

@@ -3,14 +3,245 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BookVault Admin — Reports & Analytics</title>
+  <title>BookVault Admin — Reports &amp; Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/styles.css" />
   <link rel="stylesheet" href="../css/admin.css" />
 </head>
 <body>
+
   <aside id="admin-sidebar"></aside>
 
-  <main id="app"></main>
+  <main id="app">
+
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Reports &amp; Analytics</h1>
+        <p class="page-subtitle">Track trends, generate reports, and export data.</p>
+      </div>
+      <div class="page-actions report-topbar">
+        <div class="date-pair">
+          <label for="date-from">From</label>
+          <input type="date" id="date-from" />
+          <label for="date-to">To</label>
+          <input type="date" id="date-to" />
+          <button class="btn btn-primary btn-sm" id="apply-range-btn">Apply</button>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="export-pdf-btn">📄 PDF</button>
+        <button class="btn btn-ghost btn-sm" id="export-csv-btn">📊 CSV</button>
+        <button class="btn btn-ghost btn-sm" id="print-btn">🖨️ Print</button>
+        <button class="btn btn-primary btn-sm" id="export-report-btn">⬇ Export</button>
+      </div>
+    </div>
+
+    <div class="page-body" id="printable-area">
+
+      <!-- 6 Analytics Cards -->
+      <div class="three-col" id="analytics-grid">
+
+        <!-- 1. Circulation Trends -->
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title"><span class="card-title-icon">📈</span> Circulation Trends</div>
+            <select class="f-select" id="circ-trend-range" style="font-size:.74rem;padding:4px 8px;">
+              <option value="7">7 days</option>
+              <option value="30" selected>30 days</option>
+              <option value="90">90 days</option>
+            </select>
+          </div>
+          <div class="card-body">
+            <div class="chart-wrap" style="height:180px;"><canvas id="chart-circulation"></canvas></div>
+          </div>
+        </div>
+
+        <!-- 2. Patron Activity -->
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title"><span class="card-title-icon">👥</span> Patron Activity</div>
+          </div>
+          <div class="card-body">
+            <div class="chart-wrap" style="height:180px;"><canvas id="chart-patron"></canvas></div>
+          </div>
+        </div>
+
+        <!-- 3. Overdue Analysis -->
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title"><span class="card-title-icon">⚠️</span> Overdue Analysis</div>
+          </div>
+          <div class="card-body">
+            <div style="display:flex;align-items:center;gap:16px;">
+              <div class="chart-wrap" style="height:160px;width:160px;flex-shrink:0;">
+                <canvas id="chart-overdue"></canvas>
+              </div>
+              <div class="donut-legend" id="overdue-legend"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Collection Growth -->
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title"><span class="card-title-icon">📚</span> Collection Growth</div>
+          </div>
+          <div class="card-body">
+            <div class="chart-wrap" style="height:180px;"><canvas id="chart-collection"></canvas></div>
+          </div>
+        </div>
+
+        <!-- 5. E-Book vs Physical -->
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title"><span class="card-title-icon">💻</span> E-Book vs Physical</div>
+          </div>
+          <div class="card-body">
+            <div class="chart-wrap" style="height:180px;"><canvas id="chart-ebook-vs-physical"></canvas></div>
+          </div>
+        </div>
+
+        <!-- 6. Most Popular Books -->
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title"><span class="card-title-icon">🏆</span> Most Popular Books</div>
+          </div>
+          <div class="card-body" style="padding-top:8px;">
+            <ol id="popular-books-list" style="padding-left:18px;display:flex;flex-direction:column;gap:10px;font-size:.84rem;"></ol>
+          </div>
+        </div>
+
+      </div><!-- /three-col -->
+
+      <!-- Row 2: Custom Report + Queue/Schedule -->
+      <div class="two-col mt-20">
+
+        <!-- Custom Report Generator -->
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title"><span class="card-title-icon">🛠</span> Custom Analytical Report</div>
+          </div>
+          <div class="card-body">
+            <form id="custom-report-form" class="form-stack">
+              <div class="form-grid-2">
+                <div class="form-row">
+                  <label>Report Type</label>
+                  <select class="form-control" id="cr-type">
+                    <option value="circulation">Circulation Summary</option>
+                    <option value="patron">Patron Activity</option>
+                    <option value="overdue">Overdue Analysis</option>
+                    <option value="collection">Collection Inventory</option>
+                    <option value="ebook">E-Book Usage</option>
+                    <option value="holds">Holds Report</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label>Output Format</label>
+                  <select class="form-control" id="cr-format">
+                    <option value="table">Table (on-screen)</option>
+                    <option value="csv">CSV Download</option>
+                    <option value="pdf">PDF / Print</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label>From Date</label>
+                  <input class="form-control" type="date" id="cr-from" />
+                </div>
+                <div class="form-row">
+                  <label>To Date</label>
+                  <input class="form-control" type="date" id="cr-to" />
+                </div>
+                <div class="form-row">
+                  <label>Branch</label>
+                  <select class="form-control" id="cr-branch">
+                    <option value="all">All Branches</option>
+                    <option value="main">Main Library</option>
+                    <option value="north">North Branch</option>
+                    <option value="south">South Branch</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label>Group By</label>
+                  <select class="form-control" id="cr-group">
+                    <option value="day">Day</option>
+                    <option value="week">Week</option>
+                    <option value="month">Month</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary" style="margin-top:4px;">Generate Report</button>
+            </form>
+            <div id="custom-report-output" style="margin-top:16px;"></div>
+          </div>
+        </div>
+
+        <!-- Right column: Queue + Schedule -->
+        <div style="display:flex;flex-direction:column;gap:20px;">
+
+          <!-- Report Queue -->
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title"><span class="card-title-icon">⏳</span> Report Queue</div>
+              <span class="badge badge-indigo" id="queue-badge">0</span>
+            </div>
+            <div class="card-body" id="report-queue-body" style="padding-top:8px;">
+              <div class="empty-state" style="padding:16px 0;">No reports queued.</div>
+            </div>
+          </div>
+
+          <!-- Schedule -->
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title"><span class="card-title-icon">📅</span> Report Schedule</div>
+            </div>
+            <div class="card-body">
+              <form id="schedule-form" class="form-stack">
+                <div class="form-row">
+                  <label>Report</label>
+                  <select class="form-control" id="sch-report">
+                    <option value="circulation">Circulation Summary</option>
+                    <option value="patron">Patron Activity</option>
+                    <option value="overdue">Overdue Analysis</option>
+                    <option value="collection">Collection Inventory</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label>Frequency</label>
+                  <select class="form-control" id="sch-freq">
+                    <option value="daily">Daily</option>
+                    <option value="weekly">Weekly</option>
+                    <option value="monthly">Monthly</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label>Deliver To (email)</label>
+                  <input class="form-control" type="email" id="sch-email" placeholder="admin@bookvault.com" />
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm">Schedule Report</button>
+              </form>
+              <div id="schedule-list" style="margin-top:12px;"></div>
+            </div>
+          </div>
+
+        </div><!-- /right col -->
+
+      </div><!-- /two-col -->
+
+      <!-- Recent Exports -->
+      <div class="card mt-20">
+        <div class="card-head">
+          <div class="card-title"><span class="card-title-icon">📂</span> Recent Exports</div>
+          <button class="btn btn-ghost btn-sm" id="clear-exports-btn">Clear</button>
+        </div>
+        <div class="card-body" id="recent-exports-body" style="padding-top:8px;">
+          <div class="empty-state" style="padding:16px 0;">No recent exports.</div>
+        </div>
+      </div>
+
+    </div><!-- /page-body -->
+  </main>
+
+  <div id="toast-container"></div>
 
   <script src="../js/storage.js"></script>
   <script src="../js/books-data.js"></script>
