@@ -10,7 +10,19 @@
 <body>
   <header id="navbar"></header>
 
-  <main id="app"></main>
+  <main id="app" class="bv-container">
+    <div class="bv-notif-header">
+      <div class="bv-notif-title-group">
+        <h1 class="bv-page-title">Notifications</h1>
+        <span class="bv-badge bv-badge-solid-blue" id="unread-badge">3 Unread</span>
+      </div>
+      <button type="button" class="bv-btn bv-btn-ghost" id="mark-all-read-btn">Mark all as read</button>
+    </div>
+
+    <div class="bv-tabs" id="notif-tabs" role="tablist" aria-label="Notification categories"></div>
+
+    <div class="bv-notif-list" id="notif-list"></div>
+  </main>
 
   <footer id="footer"></footer>
 

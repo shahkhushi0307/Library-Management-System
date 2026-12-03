@@ -1,3 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // Application entry point
+  if (typeof renderSharedShell === "function") {
+    renderSharedShell("home");
+  }
 });

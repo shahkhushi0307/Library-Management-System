@@ -10,7 +10,82 @@
 <body>
   <header id="navbar"></header>
 
-  <main id="app"></main>
+  <main id="app" class="bv-container">
+    <div class="bv-profile-layout">
+      <!-- Left Profile Summary Card -->
+      <aside class="bv-card bv-profile-sidebar" aria-label="Member summary">
+        <div class="bv-profile-avatar" id="profile-avatar">KS</div>
+        <h1 class="bv-profile-name" id="profile-display-name">Khushi Shah</h1>
+        <p class="bv-profile-email" id="profile-display-email">khushi.shah@bookvault.io</p>
+        <span class="bv-badge bv-badge-blue" id="profile-tier-badge">Premium Student</span>
+
+        <div class="bv-profile-stats">
+          <div class="bv-profile-stat-row">
+            <span class="bv-profile-stat-label">Member Since</span>
+            <span class="bv-profile-stat-val" id="profile-since">Sep 2024</span>
+          </div>
+          <div class="bv-profile-stat-row">
+            <span class="bv-profile-stat-label">Fines Accrued</span>
+            <span class="bv-profile-stat-val success" id="profile-fines">$0.00</span>
+          </div>
+        </div>
+
+        <div class="bv-profile-actions">
+          <button type="button" class="bv-btn bv-btn-primary bv-btn-block" id="edit-profile-btn">Edit Profile</button>
+          <button type="button" class="bv-btn bv-btn-outline bv-btn-block" id="signout-btn">Sign Out</button>
+        </div>
+      </aside>
+
+      <!-- Right Sections -->
+      <div class="bv-profile-sections">
+        <!-- Personal Information -->
+        <section class="bv-card bv-section-card" aria-labelledby="personal-info-heading">
+          <div class="bv-section-header">
+            <h2 class="bv-section-title" id="personal-info-heading">Personal Information</h2>
+          </div>
+
+          <form id="personal-info-form">
+            <div class="bv-info-grid">
+              <div class="bv-field">
+                <label class="bv-label" for="info-fullname">Full Name</label>
+                <input class="bv-input" id="info-fullname" name="fullName" type="text" readonly required />
+              </div>
+              <div class="bv-field">
+                <label class="bv-label" for="info-email">Email Address</label>
+                <input class="bv-input" id="info-email" name="email" type="email" readonly required />
+              </div>
+              <div class="bv-field">
+                <label class="bv-label" for="info-phone">Phone Number</label>
+                <input class="bv-input" id="info-phone" name="phone" type="tel" readonly />
+              </div>
+              <div class="bv-field">
+                <label class="bv-label" for="info-address">Address</label>
+                <input class="bv-input" id="info-address" name="address" type="text" readonly />
+              </div>
+            </div>
+
+            <div class="bv-edit-actions" id="profile-edit-actions">
+              <button type="button" class="bv-btn bv-btn-outline" id="cancel-edit-btn">Cancel</button>
+              <button type="submit" class="bv-btn bv-btn-primary">Save Changes</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Reading Preferences -->
+        <section class="bv-card bv-section-card" aria-labelledby="reading-prefs-heading">
+          <h2 class="bv-section-title" id="reading-prefs-heading">Reading Preferences</h2>
+          <p class="bv-section-subtitle">Choose your favorite genres to help us recommend better matches.</p>
+          <div class="bv-chips-wrap" id="genre-chips"></div>
+        </section>
+
+        <!-- Notification Settings -->
+        <section class="bv-card bv-section-card" aria-labelledby="notif-settings-heading">
+          <h2 class="bv-section-title" id="notif-settings-heading">Notification Settings</h2>
+          <div class="bv-notif-settings-list" id="notif-settings-list"></div>
+        </section>
+      </div>
+    </div>
+  </main>
 
   <footer id="footer"></footer>
 
