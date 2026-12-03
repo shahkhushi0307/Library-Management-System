@@ -8,14 +8,501 @@
   <link rel="stylesheet" href="../css/ebooks-reader.css" />
 </head>
 <body>
-  <header id="navbar"></header>
+  <header id="navbar" class="bv-navbar">
+    <div class="bv-navbar-inner">
+      <a class="bv-brand" href="../index.html">
+        <span class="bv-brand-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </span>
+        <span>BookVault</span>
+      </a>
+      <form class="bv-search-box" action="ebooks-catalog.html" method="get" role="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" name="q" class="bv-search-input" placeholder="Search books, authors, ISBNs..." aria-label="Search books, authors, ISBNs" />
+      </form>
+      <nav class="bv-nav-links" aria-label="Primary">
+        <a class="bv-nav-link" href="../index.html">Home</a>
+        <a class="bv-nav-link" href="catalog.html">Catalog</a>
+        <a class="bv-nav-link active" href="ebooks.html">E-Books</a>
+        <a class="bv-nav-link" href="my-elibrary.html">My Library</a>
+      </nav>
+      <div class="bv-nav-actions">
+        <a class="bv-icon-btn" href="notifications.html" aria-label="Notifications" title="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span class="bv-notif-dot" aria-hidden="true"></span>
+        </a>
+        <a class="bv-avatar-btn" href="profile.html" aria-label="User profile" title="Profile">RS</a>
+      </div>
+    </div>
+  </header>
 
-  <main id="app"></main>
+  <main id="app">
+    <!-- Hero Section -->
+    <section class="bv-eb-hero-band">
+      <div class="bv-eb-hero-inner">
+        <div>
+          <span class="bv-eb-pill">
+            <span class="bv-eb-pill-dot" aria-hidden="true"></span>
+            DIGITAL LIBRARY ACCESS
+          </span>
+          <h1 class="bv-eb-hero-title">Read anywhere, anytime</h1>
+          <p class="bv-eb-hero-subtitle">
+            Browse through high-quality PDFs and EPUB layouts syncable seamlessly to your offline mobile applications, personal tablets, and web readers.
+          </p>
+          <form class="bv-eb-hero-search" action="ebooks-catalog.html" method="get" role="search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" name="q" placeholder="Search by Title, Author, Genre, or ISBN..." aria-label="Search e-books" />
+            <button type="submit" class="bv-btn bv-btn-primary">Search</button>
+          </form>
+        </div>
 
-  <footer id="footer"></footer>
+        <aside class="bv-card bv-eb-metrics-card" aria-label="Digital Access Metrics">
+          <h2 class="bv-eb-metrics-title">Digital Access Metrics</h2>
+          <div class="bv-eb-metrics-row">
+            <div>
+              <span class="bv-eb-metric-label">Total E-Books</span>
+              <span class="bv-eb-metric-value">12,450+</span>
+            </div>
+            <div>
+              <span class="bv-eb-metric-label">Total Authors</span>
+              <span class="bv-eb-metric-value is-primary">520+</span>
+            </div>
+          </div>
+          <div class="bv-eb-metrics-footer">
+            <span style="color: var(--bv-text-muted);">Synced to your workspace</span>
+            <a href="my-elibrary.html" style="font-weight: 600;">My E-Library &rarr;</a>
+          </div>
+        </aside>
+      </div>
+    </section>
 
-  <script src="../js/storage.js"></script>
-  <script src="../js/books-data.js"></script>
-  <script src="../js/ebooks.js"></script>
+    <!-- Featured E-Books -->
+    <section class="bv-eb-section" aria-labelledby="featured-ebooks-heading">
+      <div class="bv-eb-section-head">
+        <div>
+          <h2 class="bv-eb-section-title" id="featured-ebooks-heading">Featured E-Books</h2>
+          <p class="bv-eb-section-sub">Curated high-progress digital picks</p>
+        </div>
+        <a class="bv-eb-view-all" href="ebooks-catalog.html">Browse Catalog &rarr;</a>
+      </div>
+
+      <div class="bv-eb-grid-4">
+        <!-- Card 1: The Midnight Library -->
+        <article class="bv-eb-card">
+          <a class="bv-eb-cover-wrap" href="ebook-detail.html">
+            <span class="bv-eb-cover-art">
+              <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+                <rect width="200" height="300" fill="#111827"/>
+                <circle cx="155" cy="65" r="55" fill="#38bdf8" opacity="0.2"/>
+                <rect x="24" y="34" width="38" height="4" rx="2" fill="#38bdf8"/>
+                <text x="24" y="76" fill="#f8fafc" font-family="Inter, sans-serif" font-size="20" font-weight="800">THE MIDNIGHT</text>
+                <text x="24" y="102" fill="#38bdf8" font-family="Inter, sans-serif" font-size="18" font-weight="800">LIBRARY</text>
+                <rect x="52" y="138" width="96" height="84" rx="12" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.7"/>
+                <circle cx="100" cy="180" r="20" fill="#38bdf8" opacity="0.85"/>
+                <text x="24" y="268" fill="#f8fafc" opacity="0.85" font-family="Inter, sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">MATT HAIG</text>
+              </svg>
+            </span>
+          </a>
+          <div class="bv-eb-card-body">
+            <h3 class="bv-eb-card-title"><a href="ebook-detail.html">The Midnight Library</a></h3>
+            <p class="bv-eb-card-author">by Matt Haig</p>
+            <div class="bv-rating-row">
+              <div class="bv-rating-left">
+                <span class="bv-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                <span class="bv-rating-score">4.6</span>
+              </div>
+              <span class="bv-format-badge">EPUB</span>
+            </div>
+            <div class="bv-eb-progress-block">
+              <div class="bv-eb-progress-track"><div class="bv-eb-progress-fill" style="width: 42%;"></div></div>
+              <div class="bv-eb-progress-label">42% read</div>
+            </div>
+            <div class="bv-eb-card-actions">
+              <a class="bv-btn-soft" href="ebook-reader.html">Read Now</a>
+              <div class="bv-eb-icon-pair">
+                <label class="bv-eb-wishlist-wrap" title="Wishlist">
+                  <input type="checkbox" class="bv-css-state" />
+                  <span class="bv-eb-mini-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+                </label>
+                <a class="bv-eb-mini-btn" href="ebook-detail.html" title="E-Book Details"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: Atomic Habits -->
+        <article class="bv-eb-card">
+          <a class="bv-eb-cover-wrap" href="ebook-detail.html">
+            <span class="bv-eb-cover-art">
+              <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+                <rect width="200" height="300" fill="#facc15"/>
+                <circle cx="155" cy="65" r="55" fill="#0f172a" opacity="0.08"/>
+                <rect x="24" y="34" width="38" height="4" rx="2" fill="#0f172a"/>
+                <text x="24" y="76" fill="#0f172a" font-family="Inter, sans-serif" font-size="22" font-weight="800">ATOMIC</text>
+                <text x="24" y="102" fill="#0f172a" font-family="Inter, sans-serif" font-size="22" font-weight="800">HABITS</text>
+                <rect x="52" y="138" width="96" height="84" rx="12" fill="none" stroke="#0f172a" stroke-width="2.5" opacity="0.7"/>
+                <circle cx="100" cy="180" r="20" fill="#0f172a" opacity="0.85"/>
+                <text x="24" y="268" fill="#0f172a" opacity="0.85" font-family="Inter, sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">JAMES CLEAR</text>
+              </svg>
+            </span>
+          </a>
+          <div class="bv-eb-card-body">
+            <h3 class="bv-eb-card-title"><a href="ebook-detail.html">Atomic Habits</a></h3>
+            <p class="bv-eb-card-author">by James Clear</p>
+            <div class="bv-rating-row">
+              <div class="bv-rating-left">
+                <span class="bv-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                <span class="bv-rating-score">4.9</span>
+              </div>
+              <span class="bv-format-badge">PDF &amp; EPUB</span>
+            </div>
+            <div class="bv-eb-progress-block">
+              <div class="bv-eb-progress-track"><div class="bv-eb-progress-fill" style="width: 78%;"></div></div>
+              <div class="bv-eb-progress-label">78% read</div>
+            </div>
+            <div class="bv-eb-card-actions">
+              <a class="bv-btn-soft" href="ebook-reader.html">Read Now</a>
+              <div class="bv-eb-icon-pair">
+                <label class="bv-eb-wishlist-wrap" title="Wishlist">
+                  <input type="checkbox" class="bv-css-state" />
+                  <span class="bv-eb-mini-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+                </label>
+                <a class="bv-eb-mini-btn" href="ebook-detail.html" title="E-Book Details"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: Project Hail Mary -->
+        <article class="bv-eb-card">
+          <a class="bv-eb-cover-wrap" href="ebook-detail.html">
+            <span class="bv-eb-cover-art">
+              <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+                <rect width="200" height="300" fill="#0f172a"/>
+                <circle cx="155" cy="65" r="55" fill="#fde047" opacity="0.18"/>
+                <rect x="24" y="34" width="38" height="4" rx="2" fill="#fde047"/>
+                <text x="24" y="76" fill="#ffffff" font-family="Inter, sans-serif" font-size="20" font-weight="800">PROJECT HAIL</text>
+                <text x="24" y="102" fill="#fde047" font-family="Inter, sans-serif" font-size="18" font-weight="800">MARY</text>
+                <rect x="52" y="138" width="96" height="84" rx="12" fill="none" stroke="#fde047" stroke-width="2.5" opacity="0.7"/>
+                <circle cx="100" cy="180" r="20" fill="#fde047" opacity="0.85"/>
+                <text x="24" y="268" fill="#ffffff" opacity="0.85" font-family="Inter, sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">ANDY WEIR</text>
+              </svg>
+            </span>
+          </a>
+          <div class="bv-eb-card-body">
+            <h3 class="bv-eb-card-title"><a href="ebook-detail.html">Project Hail Mary</a></h3>
+            <p class="bv-eb-card-author">by Andy Weir</p>
+            <div class="bv-rating-row">
+              <div class="bv-rating-left">
+                <span class="bv-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                <span class="bv-rating-score">4.8</span>
+              </div>
+              <span class="bv-format-badge">EPUB</span>
+            </div>
+            <div class="bv-eb-progress-block">
+              <div class="bv-eb-progress-track"><div class="bv-eb-progress-fill" style="width: 12%;"></div></div>
+              <div class="bv-eb-progress-label">12% read</div>
+            </div>
+            <div class="bv-eb-card-actions">
+              <a class="bv-btn-soft" href="ebook-reader.html">Read Now</a>
+              <div class="bv-eb-icon-pair">
+                <label class="bv-eb-wishlist-wrap" title="Wishlist">
+                  <input type="checkbox" class="bv-css-state" />
+                  <span class="bv-eb-mini-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+                </label>
+                <a class="bv-eb-mini-btn" href="ebook-detail.html" title="E-Book Details"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4: Educated -->
+        <article class="bv-eb-card">
+          <a class="bv-eb-cover-wrap" href="ebook-detail.html">
+            <span class="bv-eb-cover-art">
+              <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+                <rect width="200" height="300" fill="#f5f5f4"/>
+                <circle cx="155" cy="65" r="55" fill="#292524" opacity="0.08"/>
+                <rect x="24" y="34" width="38" height="4" rx="2" fill="#292524"/>
+                <text x="24" y="76" fill="#1c1917" font-family="Inter, sans-serif" font-size="22" font-weight="800">EDUCATED</text>
+                <rect x="52" y="138" width="96" height="84" rx="12" fill="none" stroke="#292524" stroke-width="2.5" opacity="0.7"/>
+                <circle cx="100" cy="180" r="20" fill="#292524" opacity="0.85"/>
+                <text x="24" y="268" fill="#1c1917" opacity="0.85" font-family="Inter, sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">TARA WESTOVER</text>
+              </svg>
+            </span>
+          </a>
+          <div class="bv-eb-card-body">
+            <h3 class="bv-eb-card-title"><a href="ebook-detail.html">Educated</a></h3>
+            <p class="bv-eb-card-author">by Tara Westover</p>
+            <div class="bv-rating-row">
+              <div class="bv-rating-left">
+                <span class="bv-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                <span class="bv-rating-score">4.7</span>
+              </div>
+              <span class="bv-format-badge">PDF</span>
+            </div>
+            <div class="bv-eb-card-actions">
+              <a class="bv-btn-soft" href="ebook-reader.html">Read Now</a>
+              <div class="bv-eb-icon-pair">
+                <label class="bv-eb-wishlist-wrap" title="Wishlist">
+                  <input type="checkbox" class="bv-css-state" />
+                  <span class="bv-eb-mini-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+                </label>
+                <a class="bv-eb-mini-btn" href="ebook-detail.html" title="E-Book Details"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Popular This Month -->
+    <section class="bv-eb-section" aria-labelledby="popular-ebooks-heading">
+      <div class="bv-eb-section-head">
+        <h2 class="bv-eb-section-title" id="popular-ebooks-heading">Popular This Month</h2>
+      </div>
+      <div class="bv-eb-grid-4">
+        <article class="bv-eb-card">
+          <a class="bv-eb-cover-wrap" href="ebook-detail.html">
+            <span class="bv-eb-cover-art">
+              <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+                <rect width="200" height="300" fill="#9a3412"/>
+                <circle cx="155" cy="65" r="55" fill="#fdba74" opacity="0.22"/>
+                <rect x="24" y="34" width="38" height="4" rx="2" fill="#fdba74"/>
+                <text x="24" y="76" fill="#ffffff" font-family="Inter, sans-serif" font-size="22" font-weight="800">DUNE:</text>
+                <text x="24" y="102" fill="#fdba74" font-family="Inter, sans-serif" font-size="18" font-weight="800">PART TWO</text>
+                <rect x="52" y="138" width="96" height="84" rx="12" fill="none" stroke="#fdba74" stroke-width="2.5" opacity="0.7"/>
+                <circle cx="100" cy="180" r="20" fill="#fdba74" opacity="0.85"/>
+                <text x="24" y="268" fill="#ffffff" opacity="0.85" font-family="Inter, sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">FRANK HERBERT</text>
+              </svg>
+            </span>
+          </a>
+          <div class="bv-eb-card-body">
+            <h3 class="bv-eb-card-title"><a href="ebook-detail.html">Dune: Part Two</a></h3>
+            <p class="bv-eb-card-author">by Frank Herbert</p>
+            <div class="bv-rating-row">
+              <div class="bv-rating-left"><span class="bv-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="bv-rating-score">4.9</span></div>
+              <span class="bv-format-badge">PDF</span>
+            </div>
+            <div class="bv-eb-card-actions">
+              <a class="bv-btn-soft" href="ebook-reader.html">Read Now</a>
+              <div class="bv-eb-icon-pair">
+                <label class="bv-eb-wishlist-wrap"><input type="checkbox" class="bv-css-state" /><span class="bv-eb-mini-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span></label>
+                <a class="bv-eb-mini-btn" href="ebook-detail.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="bv-eb-card">
+          <a class="bv-eb-cover-wrap" href="ebook-detail.html">
+            <span class="bv-eb-cover-art">
+              <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+                <rect width="200" height="300" fill="#18181b"/>
+                <circle cx="155" cy="65" r="55" fill="#facc15" opacity="0.18"/>
+                <rect x="24" y="34" width="38" height="4" rx="2" fill="#facc15"/>
+                <text x="24" y="76" fill="#facc15" font-family="Inter, sans-serif" font-size="20" font-weight="800">EMPIRE OF</text>
+                <text x="24" y="102" fill="#facc15" font-family="Inter, sans-serif" font-size="20" font-weight="800">PAIN</text>
+                <rect x="52" y="138" width="96" height="84" rx="12" fill="none" stroke="#facc15" stroke-width="2.5" opacity="0.7"/>
+                <circle cx="100" cy="180" r="20" fill="#facc15" opacity="0.85"/>
+                <text x="24" y="268" fill="#facc15" opacity="0.85" font-family="Inter, sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">PATRICK R. KEEFE</text>
+              </svg>
+            </span>
+          </a>
+          <div class="bv-eb-card-body">
+            <h3 class="bv-eb-card-title"><a href="ebook-detail.html">Empire of Pain</a></h3>
+            <p class="bv-eb-card-author">by Patrick R. Keefe</p>
+            <div class="bv-rating-row">
+              <div class="bv-rating-left"><span class="bv-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="bv-rating-score">4.8</span></div>
+              <span class="bv-format-badge">PDF &amp; EPUB</span>
+            </div>
+            <div class="bv-eb-card-actions">
+              <a class="bv-btn-soft" href="ebook-reader.html">Read Now</a>
+              <div class="bv-eb-icon-pair">
+                <label class="bv-eb-wishlist-wrap"><input type="checkbox" class="bv-css-state" checked /><span class="bv-eb-mini-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span></label>
+                <a class="bv-eb-mini-btn" href="ebook-detail.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="bv-eb-card">
+          <a class="bv-eb-cover-wrap" href="ebook-detail.html">
+            <span class="bv-eb-cover-art">
+              <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+                <rect width="200" height="300" fill="#1e293b"/>
+                <circle cx="155" cy="65" r="55" fill="#fb923c" opacity="0.22"/>
+                <rect x="24" y="34" width="38" height="4" rx="2" fill="#fb923c"/>
+                <text x="24" y="76" fill="#ffffff" font-family="Inter, sans-serif" font-size="20" font-weight="800">CRYING IN</text>
+                <text x="24" y="102" fill="#fb923c" font-family="Inter, sans-serif" font-size="20" font-weight="800">H MART</text>
+                <rect x="52" y="138" width="96" height="84" rx="12" fill="none" stroke="#fb923c" stroke-width="2.5" opacity="0.7"/>
+                <circle cx="100" cy="180" r="20" fill="#fb923c" opacity="0.85"/>
+                <text x="24" y="268" fill="#ffffff" opacity="0.85" font-family="Inter, sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">MICHELLE ZAUNER</text>
+              </svg>
+            </span>
+          </a>
+          <div class="bv-eb-card-body">
+            <h3 class="bv-eb-card-title"><a href="ebook-detail.html">Crying in H Mart</a></h3>
+            <p class="bv-eb-card-author">by Michelle Zauner</p>
+            <div class="bv-rating-row">
+              <div class="bv-rating-left"><span class="bv-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="bv-rating-score">4.6</span></div>
+              <span class="bv-format-badge">EPUB</span>
+            </div>
+            <div class="bv-eb-card-actions">
+              <a class="bv-btn-soft" href="ebook-reader.html">Read Now</a>
+              <div class="bv-eb-icon-pair">
+                <label class="bv-eb-wishlist-wrap"><input type="checkbox" class="bv-css-state" /><span class="bv-eb-mini-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span></label>
+                <a class="bv-eb-mini-btn" href="ebook-detail.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="bv-eb-card">
+          <a class="bv-eb-cover-wrap" href="ebook-detail.html">
+            <span class="bv-eb-cover-art">
+              <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+                <rect width="200" height="300" fill="#1e3a5f"/>
+                <circle cx="155" cy="65" r="55" fill="#fed7aa" opacity="0.22"/>
+                <rect x="24" y="34" width="38" height="4" rx="2" fill="#fed7aa"/>
+                <text x="24" y="76" fill="#ffffff" font-family="Inter, sans-serif" font-size="20" font-weight="800">KLARA AND</text>
+                <text x="24" y="102" fill="#fed7aa" font-family="Inter, sans-serif" font-size="20" font-weight="800">THE SUN</text>
+                <rect x="52" y="138" width="96" height="84" rx="12" fill="none" stroke="#fed7aa" stroke-width="2.5" opacity="0.7"/>
+                <circle cx="100" cy="180" r="20" fill="#fed7aa" opacity="0.85"/>
+                <text x="24" y="268" fill="#ffffff" opacity="0.85" font-family="Inter, sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">KAZUO ISHIGURO</text>
+              </svg>
+            </span>
+          </a>
+          <div class="bv-eb-card-body">
+            <h3 class="bv-eb-card-title"><a href="ebook-detail.html">Klara and the Sun</a></h3>
+            <p class="bv-eb-card-author">by Kazuo Ishiguro</p>
+            <div class="bv-rating-row">
+              <div class="bv-rating-left"><span class="bv-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span><span class="bv-rating-score">4.4</span></div>
+              <span class="bv-format-badge">EPUB</span>
+            </div>
+            <div class="bv-eb-card-actions">
+              <a class="bv-btn-soft" href="ebook-reader.html">Read Now</a>
+              <div class="bv-eb-icon-pair">
+                <label class="bv-eb-wishlist-wrap"><input type="checkbox" class="bv-css-state" /><span class="bv-eb-mini-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span></label>
+                <a class="bv-eb-mini-btn" href="ebook-detail.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Browse by Category -->
+    <section class="bv-eb-categories-band" aria-labelledby="browse-categories-heading">
+      <div class="bv-eb-categories-inner">
+        <div class="bv-eb-section-head">
+          <div>
+            <h2 class="bv-eb-section-title" id="browse-categories-heading">Browse by Category</h2>
+            <p class="bv-eb-section-sub">Explore e-book collections by genre</p>
+          </div>
+        </div>
+        <div class="bv-eb-category-grid">
+          <a class="bv-eb-category-card" href="ebooks-catalog.html">
+            <span class="bv-eb-category-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span>
+            <div>
+              <div class="bv-eb-category-name">Fiction</div>
+              <div class="bv-eb-category-count">12,450 E-Books</div>
+            </div>
+          </a>
+          <a class="bv-eb-category-card" href="ebooks-catalog.html">
+            <span class="bv-eb-category-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(45 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-45 12 12)"/></svg></span>
+            <div>
+              <div class="bv-eb-category-name">Science</div>
+              <div class="bv-eb-category-count">4,110 E-Books</div>
+            </div>
+          </a>
+          <a class="bv-eb-category-card" href="ebooks-catalog.html">
+            <span class="bv-eb-category-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></span>
+            <div>
+              <div class="bv-eb-category-name">Technology</div>
+              <div class="bv-eb-category-count">6,890 E-Books</div>
+            </div>
+          </a>
+          <a class="bv-eb-category-card" href="ebooks-catalog.html">
+            <span class="bv-eb-category-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span>
+            <div>
+              <div class="bv-eb-category-name">Business</div>
+              <div class="bv-eb-category-count">3,120 E-Books</div>
+            </div>
+          </a>
+          <a class="bv-eb-category-card" href="ebooks-catalog.html">
+            <span class="bv-eb-category-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></span>
+            <div>
+              <div class="bv-eb-category-name">Self-Help</div>
+              <div class="bv-eb-category-count">2,740 E-Books</div>
+            </div>
+          </a>
+          <a class="bv-eb-category-card" href="ebooks-catalog.html">
+            <span class="bv-eb-category-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg></span>
+            <div>
+              <div class="bv-eb-category-name">History</div>
+              <div class="bv-eb-category-count">3,560 E-Books</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<footer id="footer" class="bv-footer">
+    <div class="bv-footer-inner">
+      <div class="bv-footer-grid">
+        <div>
+          <a class="bv-brand bv-footer-brand" href="../index.html">
+            <span class="bv-brand-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </span>
+            <span>BookVault</span>
+          </a>
+          <p class="bv-footer-desc">A modern, professional SaaS ecosystem for physical library tracking, catalog indexing, and elegant digital lending services.</p>
+        </div>
+        <div>
+          <h3 class="bv-footer-heading">Explore</h3>
+          <ul class="bv-footer-list">
+            <li><a href="ebooks-catalog.html">Digital Catalog</a></li>
+            <li><a href="ebooks.html">New Releases</a></li>
+            <li><a href="ebooks.html">Research Papers</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="bv-footer-heading">Services</h3>
+          <ul class="bv-footer-list">
+            <li><a href="ebooks.html">E-Book Lending</a></li>
+            <li><a href="my-elibrary.html">My E-Library</a></li>
+            <li><a href="auth.html">Account Access</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="bv-footer-heading">Contact</h3>
+          <ul class="bv-footer-list">
+            <li><a href="mailto:support@bookvault.io">support@bookvault.io</a></li>
+            <li>+1 (800) 555-0199</li>
+            <li>Chicago, IL, USA</li>
+          </ul>
+        </div>
+      </div>
+      <div class="bv-footer-bottom">
+        <span>&copy; 2026 BookVault Inc. All rights reserved.</span>
+        <div class="bv-footer-legal">
+          <a href="auth.html">Terms of Service</a>
+          <span>&bull;</span>
+          <a href="auth.html">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <nav id="bv-mobile-nav" class="bv-mobile-nav" aria-label="Mobile navigation">
+    <a class="bv-mobile-nav-item" href="../index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span></a>
+    <a class="bv-mobile-nav-item" href="catalog.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Catalog</span></a>
+    <a class="bv-mobile-nav-item active" href="ebooks.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg><span>E-Books</span></a>
+    <a class="bv-mobile-nav-item" href="my-elibrary.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg><span>My Library</span></a>
+    <a class="bv-mobile-nav-item" href="profile.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></a>
+  </nav>
 </body>
 </html>

@@ -1,2 +1,1 @@
-// E-Books Hub, Filtered E-Books Catalog, and E-Book Detail logic (Member 3)
-document.addEventListener("DOMContentLoaded", () => {});
+// E-Books pages implemented in static HTML & CSS (Member 3)

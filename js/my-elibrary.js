@@ -1,2 +1,1 @@
-// My E-Library reading stats and shelf tabs logic (Member 3)
-document.addEventListener("DOMContentLoaded", () => {});
+// My E-Library implemented in static HTML & CSS (Member 3)
