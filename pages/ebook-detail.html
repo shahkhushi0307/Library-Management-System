@@ -8,14 +8,217 @@
   <link rel="stylesheet" href="../css/ebooks-reader.css" />
 </head>
 <body>
-  <header id="navbar"></header>
+  <header id="navbar" class="bv-navbar">
+    <div class="bv-navbar-inner">
+      <a class="bv-brand" href="../index.html">
+        <span class="bv-brand-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </span>
+        <span>BookVault</span>
+      </a>
+      <form class="bv-search-box" action="ebooks-catalog.html" method="get" role="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" name="q" class="bv-search-input" placeholder="Search books, authors, ISBNs..." aria-label="Search books, authors, ISBNs" />
+      </form>
+      <nav class="bv-nav-links" aria-label="Primary">
+        <a class="bv-nav-link" href="../index.html">Home</a>
+        <a class="bv-nav-link" href="catalog.html">Catalog</a>
+        <a class="bv-nav-link active" href="ebooks.html">E-Books</a>
+        <a class="bv-nav-link" href="my-elibrary.html">My Library</a>
+      </nav>
+      <div class="bv-nav-actions">
+        <a class="bv-icon-btn" href="notifications.html" aria-label="Notifications" title="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span class="bv-notif-dot" aria-hidden="true"></span>
+        </a>
+        <a class="bv-avatar-btn" href="profile.html" aria-label="User profile" title="Profile">RS</a>
+      </div>
+    </div>
+  </header>
 
-  <main id="app"></main>
+  <main id="app" class="bv-container">
+    <nav class="bv-eb-breadcrumb" aria-label="Breadcrumb" style="margin-bottom:1.25rem;">
+      <a href="ebooks.html">E-Books</a>
+      <span>&rsaquo;</span>
+      <a href="ebooks-catalog.html">Fiction</a>
+      <span>&rsaquo;</span>
+      <span class="is-current">The Midnight Library</span>
+    </nav>
 
-  <footer id="footer"></footer>
+    <div class="bv-eb-detail-layout">
+      <!-- Left Column: Cover & Actions -->
+      <aside class="bv-eb-detail-aside">
+        <div class="bv-eb-detail-cover-box">
+          <span class="bv-eb-cover-art">
+            <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+              <rect width="200" height="300" fill="#111827"/>
+              <circle cx="155" cy="65" r="55" fill="#38bdf8" opacity="0.2"/>
+              <rect x="24" y="34" width="38" height="4" rx="2" fill="#38bdf8"/>
+              <text x="24" y="76" fill="#f8fafc" font-family="Inter, sans-serif" font-size="20" font-weight="800">THE MIDNIGHT</text>
+              <text x="24" y="102" fill="#38bdf8" font-family="Inter, sans-serif" font-size="18" font-weight="800">LIBRARY</text>
+              <rect x="52" y="138" width="96" height="84" rx="12" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.7"/>
+              <circle cx="100" cy="180" r="20" fill="#38bdf8" opacity="0.85"/>
+              <text x="24" y="268" fill="#f8fafc" opacity="0.85" font-family="Inter, sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">MATT HAIG</text>
+            </svg>
+          </span>
+        </div>
 
-  <script src="../js/storage.js"></script>
-  <script src="../js/books-data.js"></script>
-  <script src="../js/ebooks.js"></script>
+        <div class="bv-eb-detail-actions">
+          <a class="bv-btn bv-btn-primary bv-btn-block" href="ebook-reader.html">Read Online</a>
+
+          <div class="bv-eb-download-row">
+            <span>Download Formats</span>
+            <div class="bv-eb-download-formats">
+              <a class="bv-eb-format-link" href="my-elibrary.html">EPUB</a>
+              <span style="color:var(--bv-border);">,</span>
+              <a class="bv-eb-format-link" href="my-elibrary.html">PDF</a>
+            </div>
+          </div>
+
+          <div class="bv-eb-secondary-split">
+            <label class="bv-eb-detail-wish-wrap" style="cursor:pointer;">
+              <input type="checkbox" class="bv-css-state" />
+              <span class="bv-btn bv-btn-outline bv-btn-block">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                <span>Wishlist</span>
+              </span>
+            </label>
+
+            <a class="bv-btn bv-btn-outline" href="#share-link" title="Copy page URL from address bar">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+              <span>Share Link</span>
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Column: Metadata, Synopsis, TOC, Reviews -->
+      <div>
+        <h1 class="bv-eb-detail-title">The Midnight Library</h1>
+        <p class="bv-eb-detail-author">by Matt Haig</p>
+        <div class="bv-eb-detail-rating">
+          <span class="bv-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <span class="bv-rating-score">4.6</span>
+          <span class="bv-rating-count">(12,450 Reviews)</span>
+        </div>
+
+        <div class="bv-eb-meta-grid">
+          <div class="bv-eb-meta-card"><span class="bv-eb-meta-label">FILE SIZE</span><span class="bv-eb-meta-value">4.2 MB</span></div>
+          <div class="bv-eb-meta-card"><span class="bv-eb-meta-label">PAGES</span><span class="bv-eb-meta-value">304 Pages</span></div>
+          <div class="bv-eb-meta-card"><span class="bv-eb-meta-label">FORMAT</span><span class="bv-eb-meta-value">EPUB available</span></div>
+          <div class="bv-eb-meta-card"><span class="bv-eb-meta-label">LANGUAGE</span><span class="bv-eb-meta-value">English</span></div>
+          <div class="bv-eb-meta-card"><span class="bv-eb-meta-label">PUBLICATION</span><span class="bv-eb-meta-value">Sept 2020</span></div>
+          <div class="bv-eb-meta-card"><span class="bv-eb-meta-label">ISBN</span><span class="bv-eb-meta-value">9780525559474</span></div>
+        </div>
+
+        <section class="bv-eb-detail-section">
+          <h2 class="bv-eb-detail-heading">Synopsis</h2>
+          <p class="bv-eb-synopsis">
+            Between life and death there is a library, and within that library, the shelves go on forever. Every book provides a chance to try another life you could have lived. To see how things would be if you had made other choices...
+          </p>
+        </section>
+
+        <section class="bv-eb-detail-section">
+          <h2 class="bv-eb-detail-heading">Table of Contents</h2>
+          <div class="bv-eb-toc-list">
+            <a class="bv-eb-toc-item" href="ebook-reader.html">
+              <span class="bv-eb-toc-title">Chapter 1: The Midnight Choice</span>
+              <span class="bv-eb-toc-pages">Pages 1-24</span>
+            </a>
+            <a class="bv-eb-toc-item" href="ebook-reader.html">
+              <span class="bv-eb-toc-title">Chapter 2: A Library of Possibilities</span>
+              <span class="bv-eb-toc-pages">Pages 25-58</span>
+            </a>
+            <a class="bv-eb-toc-item" href="ebook-reader.html">
+              <span class="bv-eb-toc-title">Chapter 3: Three Lives Already Lived</span>
+              <span class="bv-eb-toc-pages">Pages 59-86</span>
+            </a>
+            <a class="bv-eb-toc-item" href="ebook-reader.html">
+              <span class="bv-eb-toc-title">Chapter 4: The Sound of the Regrets</span>
+              <span class="bv-eb-toc-pages">Pages 87-124</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="bv-eb-detail-section">
+          <h2 class="bv-eb-detail-heading">Reader Reviews</h2>
+          <div class="bv-card bv-eb-reviews-card">
+            <div class="bv-eb-reviews-grid">
+              <div>
+                <div class="bv-eb-review-big">4.6</div>
+                <div style="display:flex;align-items:center;gap:0.35rem;">
+                  <span class="bv-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                  <span class="bv-rating-score">4.6</span>
+                </div>
+              </div>
+              <div class="bv-eb-review-bars">
+                <div class="bv-eb-review-bar-row"><span>5 &#9733;</span><div class="bv-eb-review-track"><div class="bv-eb-review-fill" style="width:72%;"></div></div><span class="bv-eb-review-pct">72%</span></div>
+                <div class="bv-eb-review-bar-row"><span>4 &#9733;</span><div class="bv-eb-review-track"><div class="bv-eb-review-fill" style="width:18%;"></div></div><span class="bv-eb-review-pct">18%</span></div>
+                <div class="bv-eb-review-bar-row"><span>3 &#9733;</span><div class="bv-eb-review-track"><div class="bv-eb-review-fill" style="width:6%;"></div></div><span class="bv-eb-review-pct">6%</span></div>
+                <div class="bv-eb-review-bar-row"><span>2 &#9733;</span><div class="bv-eb-review-track"><div class="bv-eb-review-fill" style="width:3%;"></div></div><span class="bv-eb-review-pct">3%</span></div>
+                <div class="bv-eb-review-bar-row"><span>1 &#9733;</span><div class="bv-eb-review-track"><div class="bv-eb-review-fill" style="width:1%;"></div></div><span class="bv-eb-review-pct">1%</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+<footer id="footer" class="bv-footer">
+    <div class="bv-footer-inner">
+      <div class="bv-footer-grid">
+        <div>
+          <a class="bv-brand bv-footer-brand" href="../index.html">
+            <span class="bv-brand-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </span>
+            <span>BookVault</span>
+          </a>
+          <p class="bv-footer-desc">A modern, professional SaaS ecosystem for physical library tracking, catalog indexing, and elegant digital lending services.</p>
+        </div>
+        <div>
+          <h3 class="bv-footer-heading">Explore</h3>
+          <ul class="bv-footer-list">
+            <li><a href="ebooks-catalog.html">Digital Catalog</a></li>
+            <li><a href="ebooks.html">New Releases</a></li>
+            <li><a href="ebooks.html">Research Papers</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="bv-footer-heading">Services</h3>
+          <ul class="bv-footer-list">
+            <li><a href="ebooks.html">E-Book Lending</a></li>
+            <li><a href="my-elibrary.html">My E-Library</a></li>
+            <li><a href="auth.html">Account Access</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="bv-footer-heading">Contact</h3>
+          <ul class="bv-footer-list">
+            <li><a href="mailto:support@bookvault.io">support@bookvault.io</a></li>
+            <li>+1 (800) 555-0199</li>
+            <li>Chicago, IL, USA</li>
+          </ul>
+        </div>
+      </div>
+      <div class="bv-footer-bottom">
+        <span>&copy; 2026 BookVault Inc. All rights reserved.</span>
+        <div class="bv-footer-legal">
+          <a href="auth.html">Terms of Service</a>
+          <span>&bull;</span>
+          <a href="auth.html">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <nav id="bv-mobile-nav" class="bv-mobile-nav" aria-label="Mobile navigation">
+    <a class="bv-mobile-nav-item" href="../index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span></a>
+    <a class="bv-mobile-nav-item" href="catalog.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Catalog</span></a>
+    <a class="bv-mobile-nav-item active" href="ebooks.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg><span>E-Books</span></a>
+    <a class="bv-mobile-nav-item" href="my-elibrary.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg><span>My Library</span></a>
+    <a class="bv-mobile-nav-item" href="profile.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></a>
+  </nav>
 </body>
 </html>

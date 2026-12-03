@@ -7,10 +7,288 @@
   <link rel="stylesheet" href="../css/styles.css" />
   <link rel="stylesheet" href="../css/ebooks-reader.css" />
 </head>
-<body>
-  <main id="app"></main>
+<body class="bv-reader-body">
+  <main id="app">
+    <!-- Pure CSS State Inputs -->
+    <input type="radio" name="reader-theme" id="reader-theme-light" class="bv-css-state" checked />
+    <input type="radio" name="reader-theme" id="reader-theme-sepia" class="bv-css-state" />
+    <input type="radio" name="reader-theme" id="reader-theme-dark" class="bv-css-state" />
 
-  <script src="../js/storage.js"></script>
-  <script src="../js/ebook-reader.js"></script>
+    <input type="radio" name="reader-size" id="reader-size-14" class="bv-css-state" />
+    <input type="radio" name="reader-size" id="reader-size-16" class="bv-css-state" checked />
+    <input type="radio" name="reader-size" id="reader-size-18" class="bv-css-state" />
+    <input type="radio" name="reader-size" id="reader-size-20" class="bv-css-state" />
+
+    <input type="radio" name="reader-page" id="reader-page-1" class="bv-css-state" checked />
+    <input type="radio" name="reader-page" id="reader-page-2" class="bv-css-state" />
+    <input type="radio" name="reader-page" id="reader-page-3" class="bv-css-state" />
+    <input type="radio" name="reader-page" id="reader-page-4" class="bv-css-state" />
+
+    <input type="radio" name="reader-panel" id="reader-tab-notes" class="bv-css-state" checked />
+    <input type="radio" name="reader-panel" id="reader-tab-bookmarks" class="bv-css-state" />
+
+    <input type="checkbox" id="reader-bookmark-toggle" class="bv-css-state" />
+    <input type="checkbox" id="reader-search-open" class="bv-css-state" />
+    <input type="checkbox" id="reader-sheet-open" class="bv-css-state" />
+
+    <div class="bv-reader-shell">
+      <!-- Minimal Top Bar -->
+      <header class="bv-reader-topbar">
+        <div class="bv-reader-topbar-left">
+          <a class="bv-reader-icon-btn" href="ebook-detail.html" aria-label="Back to e-book details" title="Back">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+          </a>
+          <span class="bv-reader-title">The Midnight Library</span>
+        </div>
+
+        <div class="bv-reader-topbar-center">
+          <div class="bv-reader-chapter-bar" aria-label="Chapters">
+            <label for="reader-page-1" class="bv-reader-chapter-link">Ch. 1</label>
+            <label for="reader-page-2" class="bv-reader-chapter-link">Ch. 2</label>
+            <label for="reader-page-3" class="bv-reader-chapter-link">Ch. 3</label>
+            <label for="reader-page-4" class="bv-reader-chapter-link">Ch. 4</label>
+          </div>
+        </div>
+
+        <div class="bv-reader-topbar-actions">
+          <label for="reader-search-open" class="bv-reader-icon-btn" aria-label="Search" title="Search">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </label>
+          <label for="reader-bookmark-toggle" class="bv-reader-icon-btn" aria-label="Bookmark page" title="Bookmark Page">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+          </label>
+          <label for="reader-sheet-open" class="bv-reader-icon-btn" aria-label="Reader settings" title="Reader Settings">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </label>
+          <a class="bv-reader-icon-btn" href="my-elibrary.html" aria-label="Close reader" title="Close Reader">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+          </a>
+        </div>
+      </header>
+
+      <!-- CSS-Toggled Search Bar -->
+      <div class="bv-reader-search-bar">
+        <input type="search" placeholder="Search in The Midnight Library..." aria-label="Search text inside book" />
+        <label for="reader-search-open" class="bv-reader-icon-btn" aria-label="Close search">&times;</label>
+      </div>
+
+      <div class="bv-reader-workspace">
+        <!-- Reading Canvas -->
+        <section class="bv-reader-stage" aria-label="Reading canvas">
+          <div class="bv-reader-canvas-row">
+            <!-- Previous Page Labels (per active page) -->
+            <span class="bv-reader-nav-circle is-disabled bv-reader-nav-slot bv-nav-1" aria-label="Previous page">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+            </span>
+            <label for="reader-page-1" class="bv-reader-nav-circle bv-reader-nav-slot bv-nav-2" aria-label="Previous page">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+            </label>
+            <label for="reader-page-2" class="bv-reader-nav-circle bv-reader-nav-slot bv-nav-3" aria-label="Previous page">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+            </label>
+            <label for="reader-page-3" class="bv-reader-nav-circle bv-reader-nav-slot bv-nav-4" aria-label="Previous page">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+            </label>
+
+            <!-- Book Page Card -->
+            <article class="bv-reader-page-card">
+              <div class="bv-reader-page-content">
+                <div class="bv-reader-page-slot bv-page-1">
+                  <h1 class="bv-reader-page-heading">The Library in the Woods</h1>
+                  <p>Between life and death there is a library, she had said, and within that library, the shelves go on forever. Every book provides a chance to try another life you could have lived. To see how things would be if you had made other choices...</p>
+                  <p>Nora had always wanted to know what happened to the choices she regretted. Every timeline, every split-second divergence, cataloged and stored. A massive architecture built entirely out of the possibilities that had slipped through her fingers.</p>
+                </div>
+
+                <div class="bv-reader-page-slot bv-page-2">
+                  <h1 class="bv-reader-page-heading">Chapter 2: A Library of Possibilities</h1>
+                  <p>The shelves stretched beyond the limits of sight, glowing softly in pale jade and midnight indigo. Every spine held a subtle warmth, as though each volume carried a pulse of its own.</p>
+                  <p>Mrs. Elm walked beside her along the polished stone aisle. "Do you understand now, Nora? There is no single definitive version of who you were meant to become."</p>
+                </div>
+
+                <div class="bv-reader-page-slot bv-page-3">
+                  <h1 class="bv-reader-page-heading">Chapter 3: Three Lives Already Lived</h1>
+                  <p>In one life she was a glaciologist cataloging melting ice shelves; in another, a touring musician beneath stadium lights; in a third, the owner of a quiet countryside bookshop.</p>
+                  <p>Yet in every version, the same quiet question lingered beneath the surface: what makes a life worth choosing when no single path is free of imperfection?</p>
+                </div>
+
+                <div class="bv-reader-page-slot bv-page-4">
+                  <h1 class="bv-reader-page-heading">Chapter 4: The Sound of the Regrets</h1>
+                  <p>Near the center of the hall stood a smaller volume bound in faded slate linen—the Book of Regrets. Its pages were heavier than all the others combined.</p>
+                  <p>For the first time since entering the threshold, Nora felt the quiet pull of morning waiting just beyond the library doors.</p>
+                </div>
+              </div>
+
+              <div class="bv-reader-page-footer">
+                <span class="bv-reader-page-slot bv-page-1">Chapter 1: The Midnight Choice</span>
+                <span class="bv-reader-page-slot bv-page-2">Chapter 2: A Library of Possibilities</span>
+                <span class="bv-reader-page-slot bv-page-3">Chapter 3: Three Lives Already Lived</span>
+                <span class="bv-reader-page-slot bv-page-4">Chapter 4: The Sound of the Regrets</span>
+
+                <span class="bv-reader-page-slot bv-page-1">Page 1 of 4 (25% read)</span>
+                <span class="bv-reader-page-slot bv-page-2">Page 2 of 4 (50% read)</span>
+                <span class="bv-reader-page-slot bv-page-3">Page 3 of 4 (75% read)</span>
+                <span class="bv-reader-page-slot bv-page-4">Page 4 of 4 (100% read)</span>
+              </div>
+            </article>
+
+            <!-- Next Page Labels (per active page) -->
+            <label for="reader-page-2" class="bv-reader-nav-circle bv-reader-nav-slot bv-nav-1" aria-label="Next page">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+            </label>
+            <label for="reader-page-3" class="bv-reader-nav-circle bv-reader-nav-slot bv-nav-2" aria-label="Next page">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+            </label>
+            <label for="reader-page-4" class="bv-reader-nav-circle bv-reader-nav-slot bv-nav-3" aria-label="Next page">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+            </label>
+            <span class="bv-reader-nav-circle is-disabled bv-reader-nav-slot bv-nav-4" aria-label="Next page">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+            </span>
+          </div>
+
+          <!-- Mobile Progress Bar -->
+          <div class="bv-reader-mobile-progress">
+            <div class="bv-reader-mobile-progress-track">
+              <div class="bv-reader-mobile-progress-fill bv-reader-page-slot bv-page-1" style="width: 25%;"></div>
+              <div class="bv-reader-mobile-progress-fill bv-reader-page-slot bv-page-2" style="width: 50%;"></div>
+              <div class="bv-reader-mobile-progress-fill bv-reader-page-slot bv-page-3" style="width: 75%;"></div>
+              <div class="bv-reader-mobile-progress-fill bv-reader-page-slot bv-page-4" style="width: 100%;"></div>
+            </div>
+            <div class="bv-reader-mobile-progress-meta">
+              <span class="bv-reader-page-slot bv-page-1">Page 12 of 304</span>
+              <span class="bv-reader-page-slot bv-page-2">Page 48 of 304</span>
+              <span class="bv-reader-page-slot bv-page-3">Page 76 of 304</span>
+              <span class="bv-reader-page-slot bv-page-4">Page 124 of 304</span>
+
+              <span class="bv-reader-page-slot bv-page-1">Chapter 1 &bull; 25% read</span>
+              <span class="bv-reader-page-slot bv-page-2">Chapter 2 &bull; 50% read</span>
+              <span class="bv-reader-page-slot bv-page-3">Chapter 3 &bull; 75% read</span>
+              <span class="bv-reader-page-slot bv-page-4">Chapter 4 &bull; 100% read</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Sidebar: Notes, Bookmarks & Reader Settings -->
+        <aside class="bv-reader-sidebar" aria-label="Notes, Bookmarks, and Reader Settings">
+          <div class="bv-reader-panel-tabs">
+            <label for="reader-tab-notes" class="bv-reader-panel-tab">Notes</label>
+            <label for="reader-tab-bookmarks" class="bv-reader-panel-tab">Bookmarks</label>
+          </div>
+
+          <!-- Notes & Settings Tab -->
+          <div class="bv-reader-panel-body bv-reader-panel-notes">
+            <div class="bv-reader-settings-desktop">
+              <h2 class="bv-reader-subhead">Reader Settings</h2>
+              <div class="bv-reader-setting-label">
+                <span>Font Size</span>
+                <span>
+                  <span class="bv-reader-size-readout bv-size-readout-14">14px</span>
+                  <span class="bv-reader-size-readout bv-size-readout-16">16px</span>
+                  <span class="bv-reader-size-readout bv-size-readout-18">18px</span>
+                  <span class="bv-reader-size-readout bv-size-readout-20">20px</span>
+                </span>
+              </div>
+              <div class="bv-reader-size-pills" style="margin-bottom:1rem;">
+                <label for="reader-size-14" class="bv-reader-size-pill">14px</label>
+                <label for="reader-size-16" class="bv-reader-size-pill">16px</label>
+                <label for="reader-size-18" class="bv-reader-size-pill">18px</label>
+                <label for="reader-size-20" class="bv-reader-size-pill">20px</label>
+              </div>
+
+              <div class="bv-reader-setting-label"><span>Theme</span></div>
+              <div class="bv-reader-theme-grid">
+                <label for="reader-theme-light" class="bv-reader-theme-btn" data-theme-choice="light">Light</label>
+                <label for="reader-theme-sepia" class="bv-reader-theme-btn" data-theme-choice="sepia">Sepia</label>
+                <label for="reader-theme-dark" class="bv-reader-theme-btn" data-theme-choice="dark">Dark</label>
+              </div>
+            </div>
+
+            <div>
+              <h2 class="bv-reader-subhead">Reading Notes</h2>
+              <div class="bv-reader-note-form">
+                <textarea placeholder="Write a note for this page..."></textarea>
+              </div>
+              <div class="bv-reader-entry-list">
+                <div class="bv-reader-entry-card">
+                  <div class="bv-reader-entry-top">
+                    <span class="bv-reader-entry-meta">Ch. 1, Pg. 1</span>
+                  </div>
+                  <p class="bv-reader-entry-text">Opening metaphor of the infinite library sets up the central premise cleanly.</p>
+                </div>
+                <div class="bv-reader-entry-card">
+                  <div class="bv-reader-entry-top">
+                    <span class="bv-reader-entry-meta">Ch. 2, Pg. 2</span>
+                  </div>
+                  <p class="bv-reader-entry-text">Mrs. Elm reminds Nora there is no single fixed version of a life.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bookmarks Tab -->
+          <div class="bv-reader-panel-body bv-reader-panel-bookmarks">
+            <div>
+              <h2 class="bv-reader-subhead">Saved Bookmarks</h2>
+              <div class="bv-reader-entry-list">
+                <label for="reader-page-1" class="bv-reader-entry-card" style="display:block;cursor:pointer;">
+                  <div class="bv-reader-entry-top"><span class="bv-reader-entry-meta">Page 1 of 4</span></div>
+                  <div style="font-weight:600;font-size:0.82rem;margin-bottom:0.2rem;">Chapter 1: The Midnight Choice</div>
+                  <div class="bv-reader-entry-text" style="color:var(--reader-muted);">Between life and death there is a library...</div>
+                </label>
+                <label for="reader-page-2" class="bv-reader-entry-card" style="display:block;cursor:pointer;">
+                  <div class="bv-reader-entry-top"><span class="bv-reader-entry-meta">Page 2 of 4</span></div>
+                  <div style="font-weight:600;font-size:0.82rem;margin-bottom:0.2rem;">Chapter 2: A Library of Possibilities</div>
+                  <div class="bv-reader-entry-text" style="color:var(--reader-muted);">The shelves stretched beyond the limits of sight...</div>
+                </label>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Reader Settings Modal / Mobile Bottom Sheet -->
+      <div class="bv-reader-sheet-backdrop">
+        <div class="bv-reader-sheet" role="dialog" aria-label="Reader Settings">
+          <div class="bv-reader-sheet-head">
+            <h2>Reader Settings</h2>
+            <label for="reader-sheet-open" class="bv-reader-sheet-close" aria-label="Close settings">&times;</label>
+          </div>
+
+          <span class="bv-reader-sheet-label">THEME</span>
+          <div class="bv-reader-theme-grid">
+            <label for="reader-theme-light" class="bv-reader-theme-btn" data-theme-choice="light">Light</label>
+            <label for="reader-theme-sepia" class="bv-reader-theme-btn" data-theme-choice="sepia">Sepia</label>
+            <label for="reader-theme-dark" class="bv-reader-theme-btn" data-theme-choice="dark">Dark</label>
+          </div>
+
+          <div class="bv-reader-fontsize-row">
+            <span class="bv-reader-sheet-label" style="margin-bottom:0;">FONT SIZE</span>
+            <div class="bv-reader-fontsize-controls">
+              <div class="bv-reader-step-group bv-step-group-14">
+                <span class="bv-reader-step-btn is-disabled">A-</span>
+                <span class="bv-reader-fontsize-readout">14px</span>
+                <label for="reader-size-16" class="bv-reader-step-btn">A+</label>
+              </div>
+              <div class="bv-reader-step-group bv-step-group-16">
+                <label for="reader-size-14" class="bv-reader-step-btn">A-</label>
+                <span class="bv-reader-fontsize-readout">16px</span>
+                <label for="reader-size-18" class="bv-reader-step-btn">A+</label>
+              </div>
+              <div class="bv-reader-step-group bv-step-group-18">
+                <label for="reader-size-16" class="bv-reader-step-btn">A-</label>
+                <span class="bv-reader-fontsize-readout">18px</span>
+                <label for="reader-size-20" class="bv-reader-step-btn">A+</label>
+              </div>
+              <div class="bv-reader-step-group bv-step-group-20">
+                <label for="reader-size-18" class="bv-reader-step-btn">A-</label>
+                <span class="bv-reader-fontsize-readout">20px</span>
+                <span class="bv-reader-step-btn is-disabled">A+</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
 </body>
 </html>
