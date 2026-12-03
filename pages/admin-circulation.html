@@ -8,9 +8,150 @@
   <link rel="stylesheet" href="../css/admin.css" />
 </head>
 <body>
+
   <aside id="admin-sidebar"></aside>
 
-  <main id="app"></main>
+  <main id="app">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Circulation Desk</h1>
+        <p class="page-subtitle">Issue, return, and renew books — and monitor active loans.</p>
+      </div>
+    </div>
+
+    <div class="page-body">
+
+      <!-- Scan Bar -->
+      <div class="scan-bar" id="scan-area">
+        <span style="font-size:1.2rem;">🔍</span>
+        <input type="text" id="barcode-input" placeholder="Scan or type a book barcode / ISBN…" autocomplete="off" />
+        <button class="btn btn-primary" id="scan-btn">Scan Book Barcode</button>
+      </div>
+
+      <!-- 3-Column Action Cards -->
+      <div class="action-cards">
+
+        <!-- Issue / Checkout -->
+        <div class="action-card" id="checkout">
+          <div class="action-icon indigo" style="background:var(--accent-light);color:var(--accent);">📖</div>
+          <h3>Issue Book (Checkout)</h3>
+          <p>Check out a book to a registered patron.</p>
+          <form id="checkout-form">
+            <div class="form-row">
+              <label for="co-patron">Patron ID or Name</label>
+              <input type="text" id="co-patron" placeholder="e.g. P-00123 or Jane Doe" required />
+            </div>
+            <div class="form-row">
+              <label for="co-book">Book ISBN / Barcode</label>
+              <input type="text" id="co-book" placeholder="e.g. 978-0-06-112008-4" required />
+            </div>
+            <div class="form-row">
+              <label for="co-due">Due Date</label>
+              <input type="date" id="co-due" required />
+            </div>
+            <button type="submit" class="btn btn-primary">Issue Book</button>
+          </form>
+        </div>
+
+        <!-- Process Return -->
+        <div class="action-card" id="return">
+          <div class="action-icon green" style="background:var(--success-light);color:var(--success);">↩️</div>
+          <h3>Process Return</h3>
+          <p>Record a returned book and update availability.</p>
+          <form id="return-form">
+            <div class="form-row">
+              <label for="ret-book">Book ISBN / Barcode</label>
+              <input type="text" id="ret-book" placeholder="Scan or type barcode" required />
+            </div>
+            <div class="form-row">
+              <label for="ret-condition">Condition</label>
+              <select id="ret-condition">
+                <option value="good">Good</option>
+                <option value="fair">Fair</option>
+                <option value="damaged">Damaged</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="ret-notes">Notes (optional)</label>
+              <input type="text" id="ret-notes" placeholder="Any remarks…" />
+            </div>
+            <button type="submit" class="btn btn-success">Process Return</button>
+          </form>
+        </div>
+
+        <!-- Renew Checkout -->
+        <div class="action-card" id="renew">
+          <div class="action-icon blue" style="background:var(--info-light);color:var(--info);">🔄</div>
+          <h3>Renew Checkout</h3>
+          <p>Extend a patron's current loan period.</p>
+          <form id="renew-form">
+            <div class="form-row">
+              <label for="ren-patron">Patron ID or Name</label>
+              <input type="text" id="ren-patron" placeholder="e.g. P-00123" required />
+            </div>
+            <div class="form-row">
+              <label for="ren-book">Book ISBN / Barcode</label>
+              <input type="text" id="ren-book" placeholder="Scan or type barcode" required />
+            </div>
+            <div class="form-row">
+              <label for="ren-extend">Extend By (days)</label>
+              <select id="ren-extend">
+                <option value="7">7 days</option>
+                <option value="14" selected>14 days</option>
+                <option value="21">21 days</option>
+                <option value="30">30 days</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary" style="background:var(--info);">Renew Checkout</button>
+          </form>
+        </div>
+
+      </div><!-- /action-cards -->
+
+      <!-- Active Circulation Logs -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">📋 Active Circulation Logs</span>
+          <div style="display:flex;gap:.5rem;align-items:center;">
+            <div class="search-input">
+              <span class="search-icon">🔍</span>
+              <input type="text" id="circ-search" placeholder="Search patron or book…" />
+            </div>
+            <select class="filter-select" id="circ-status-filter">
+              <option value="all">All Status</option>
+              <option value="active">Active</option>
+              <option value="overdue">Overdue</option>
+              <option value="returned">Returned</option>
+              <option value="renewed">Renewed</option>
+            </select>
+          </div>
+        </div>
+        <div class="card-body" style="padding-top:0;">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Loan ID</th>
+                  <th>Patron</th>
+                  <th>Book</th>
+                  <th>Issued</th>
+                  <th>Due Date</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="circ-logs-body">
+                <!-- populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /page-body -->
+  </main>
+
+  <div id="toast-container"></div>
 
   <script src="../js/storage.js"></script>
   <script src="../js/books-data.js"></script>

@@ -8,12 +8,189 @@
   <link rel="stylesheet" href="../css/admin.css" />
 </head>
 <body>
+
+  <!-- Sidebar injected by JS -->
   <aside id="admin-sidebar"></aside>
 
-  <main id="app"></main>
+  <main id="app">
+    <!-- Page Header -->
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Dashboard</h1>
+        <p class="page-subtitle">Welcome back, Admin. Here's what's happening today.</p>
+      </div>
+      <div style="display:flex;gap:.5rem;">
+        <a href="admin-circulation.html" class="btn btn-primary">&#43; Checkout Book</a>
+      </div>
+    </div>
+
+    <div class="page-body">
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid" id="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">Total Books</span>
+          <span class="kpi-value" id="kpi-total-books">0</span>
+          <span class="kpi-change up">↑ 12 added this month</span>
+          <span class="kpi-icon indigo">📚</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Active Borrowers</span>
+          <span class="kpi-value" id="kpi-borrowers">0</span>
+          <span class="kpi-change up">↑ 5 new this week</span>
+          <span class="kpi-icon green">👥</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Overdue Items</span>
+          <span class="kpi-value" id="kpi-overdue">0</span>
+          <span class="kpi-change down">↑ 3 from yesterday</span>
+          <span class="kpi-icon red">⚠️</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">E-Books Catalog</span>
+          <span class="kpi-value" id="kpi-ebooks">0</span>
+          <span class="kpi-change up">↑ 2 published today</span>
+          <span class="kpi-icon blue">💻</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+
+        <!-- Quick Tasks -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">⚡ Quick Tasks</span>
+          </div>
+          <div class="card-body">
+            <div class="quick-tasks">
+              <a href="admin-circulation.html#checkout" class="quick-task-btn">
+                <span class="qt-icon">📖</span> Checkout
+              </a>
+              <a href="admin-circulation.html#return" class="quick-task-btn">
+                <span class="qt-icon">↩️</span> Return Book
+              </a>
+              <a href="admin-circulation.html#renew" class="quick-task-btn">
+                <span class="qt-icon">🔄</span> Renew
+              </a>
+              <a href="admin-holds.html" class="quick-task-btn">
+                <span class="qt-icon">🔖</span> Manage Holds
+              </a>
+              <a href="admin-ebooks.html" class="quick-task-btn">
+                <span class="qt-icon">📤</span> Upload E-Book
+              </a>
+              <a href="admin-reports.html" class="quick-task-btn">
+                <span class="qt-icon">📊</span> Reports
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">🕐 Recent Activity</span>
+            <button class="btn btn-ghost btn-sm" id="clear-activity-btn">Clear</button>
+          </div>
+          <div class="card-body" style="max-height:280px;overflow-y:auto;">
+            <div class="activity-feed" id="activity-feed">
+              <!-- populated by JS -->
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /grid-2 -->
+
+      <!-- Circulation Summary -->
+      <div class="card" style="margin-top:1.25rem;">
+        <div class="card-header">
+          <span class="card-title">📋 Today's Circulation Summary</span>
+          <a href="admin-circulation.html" class="btn btn-ghost btn-sm">View All →</a>
+        </div>
+        <div class="card-body">
+          <div class="table-wrap">
+            <table id="dash-circ-table">
+              <thead>
+                <tr>
+                  <th>Patron</th>
+                  <th>Book</th>
+                  <th>Action</th>
+                  <th>Time</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="dash-circ-body">
+                <!-- populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /page-body -->
+  </main>
+
+  <div id="toast-container"></div>
 
   <script src="../js/storage.js"></script>
   <script src="../js/books-data.js"></script>
   <script src="../js/app.js"></script>
+  <script>
+  // ── Admin Dashboard Page Script ──────────────────────────────────
+  document.addEventListener('DOMContentLoaded', () => {
+    renderSidebar('dashboard');
+    loadDashboard();
+  });
+
+  function loadDashboard() {
+    const circ  = getCirculationLogs();
+    const ebooks = getEbooks();
+    const patrons = getPatrons();
+
+    // KPIs
+    document.getElementById('kpi-total-books').textContent = getTotalBooks();
+    document.getElementById('kpi-borrowers').textContent   = patrons.filter(p => p.active).length;
+    document.getElementById('kpi-overdue').textContent     = circ.filter(c => c.status === 'overdue').length;
+    document.getElementById('kpi-ebooks').textContent      = ebooks.filter(e => e.status === 'published').length;
+
+    // Activity Feed
+    renderActivity();
+
+    // Circulation summary (last 10)
+    const tbody = document.getElementById('dash-circ-body');
+    const recent = [...circ].sort((a,b) => new Date(b.time) - new Date(a.time)).slice(0, 8);
+    tbody.innerHTML = recent.length ? recent.map(r => `
+      <tr>
+        <td>${r.patron}</td>
+        <td>${r.book}</td>
+        <td>${r.action}</td>
+        <td>${formatTime(r.time)}</td>
+        <td><span class="badge ${statusBadge(r.status)}">${r.status}</span></td>
+      </tr>`).join('') : `<tr><td colspan="5" style="text-align:center;color:var(--text-3);padding:1.5rem;">No circulation records today.</td></tr>`;
+  }
+
+  function renderActivity() {
+    const feed = document.getElementById('activity-feed');
+    const logs  = getActivityLog();
+    feed.innerHTML = logs.length ? logs.slice(0,15).map(l => `
+      <div class="activity-item">
+        <div class="act-icon ${l.color || 'indigo'}" style="background:var(--accent-light);color:var(--accent)">${l.icon || '📌'}</div>
+        <div class="act-body">
+          <div class="act-text">${l.text}</div>
+          <div class="act-time">${formatTime(l.time)}</div>
+        </div>
+      </div>`).join('') : '<p style="color:var(--text-3);font-size:.85rem;text-align:center;padding:1rem;">No recent activity.</p>';
+  }
+
+  document.getElementById('clear-activity-btn').addEventListener('click', () => {
+    clearActivityLog();
+    renderActivity();
+    showToast('Activity log cleared.', 'success');
+  });
+
+  function statusBadge(s) {
+    const map = { active: 'badge-green', overdue: 'badge-red', returned: 'badge-gray', renewed: 'badge-blue' };
+    return map[s] || 'badge-gray';
+  }
+  </script>
 </body>
 </html>

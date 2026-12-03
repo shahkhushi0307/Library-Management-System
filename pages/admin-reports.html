@@ -3,14 +3,249 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BookVault Admin — Reports & Analytics</title>
+  <title>BookVault Admin — Reports &amp; Analytics</title>
   <link rel="stylesheet" href="../css/styles.css" />
   <link rel="stylesheet" href="../css/admin.css" />
 </head>
 <body>
+
   <aside id="admin-sidebar"></aside>
 
-  <main id="app"></main>
+  <main id="app">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Reports &amp; Analytics</h1>
+        <p class="page-subtitle">Track trends, generate reports, and export data.</p>
+      </div>
+      <!-- Export Toolbar -->
+      <div class="report-toolbar">
+        <div class="date-range">
+          <label for="date-from" style="font-weight:600;">From</label>
+          <input type="date" id="date-from" />
+          <label for="date-to" style="font-weight:600;">To</label>
+          <input type="date" id="date-to" />
+          <button class="btn btn-primary btn-sm" id="apply-range-btn">Apply</button>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="export-pdf-btn">📄 PDF</button>
+        <button class="btn btn-ghost btn-sm" id="export-csv-btn">📊 CSV</button>
+        <button class="btn btn-ghost btn-sm" id="print-btn">🖨️ Print</button>
+        <button class="btn btn-primary btn-sm" id="export-report-btn">⬇ Export Report</button>
+      </div>
+    </div>
+
+    <div class="page-body" id="printable-area">
+
+      <!-- 6 Analytics Cards (2×3 grid) -->
+      <div class="grid-3" id="analytics-grid">
+
+        <!-- 1. Circulation Trends (Bar) -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">📈 Circulation Trends</span>
+            <select class="filter-select" id="circ-trend-range" style="font-size:.75rem;">
+              <option value="7">Last 7 days</option>
+              <option value="30" selected>Last 30 days</option>
+              <option value="90">Last 90 days</option>
+            </select>
+          </div>
+          <div class="card-body">
+            <div class="chart-container" style="height:180px;">
+              <canvas id="chart-circulation"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Patron Activity (Line) -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">👥 Patron Activity</span>
+          </div>
+          <div class="card-body">
+            <div class="chart-container" style="height:180px;">
+              <canvas id="chart-patron"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Overdue Analysis (Donut) -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">⚠️ Overdue Analysis</span>
+          </div>
+          <div class="card-body">
+            <div style="display:flex;align-items:center;gap:1rem;">
+              <div class="chart-container" style="height:160px;width:160px;flex-shrink:0;">
+                <canvas id="chart-overdue"></canvas>
+              </div>
+              <div class="donut-legend" id="overdue-legend"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Collection Growth (Area) -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">📚 Collection Growth</span>
+          </div>
+          <div class="card-body">
+            <div class="chart-container" style="height:180px;">
+              <canvas id="chart-collection"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. E-Book vs Physical (Bar) -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">💻 E-Book vs Physical</span>
+          </div>
+          <div class="card-body">
+            <div class="chart-container" style="height:180px;">
+              <canvas id="chart-ebook-vs-physical"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Most Popular Books -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">🏆 Most Popular Books</span>
+          </div>
+          <div class="card-body" style="padding-top:.5rem;">
+            <ol id="popular-books-list" style="padding-left:1.2rem;display:flex;flex-direction:column;gap:.6rem;font-size:.85rem;">
+              <!-- populated by JS -->
+            </ol>
+          </div>
+        </div>
+
+      </div><!-- /analytics-grid -->
+
+      <div class="grid-2" style="margin-top:1.25rem;">
+
+        <!-- Custom Report Generator -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">🛠 Custom Analytical Report</span>
+          </div>
+          <div class="card-body">
+            <form id="custom-report-form">
+              <div class="custom-report-grid">
+                <div class="form-row">
+                  <label for="cr-type">Report Type</label>
+                  <select id="cr-type">
+                    <option value="circulation">Circulation Summary</option>
+                    <option value="patron">Patron Activity</option>
+                    <option value="overdue">Overdue Analysis</option>
+                    <option value="collection">Collection Inventory</option>
+                    <option value="ebook">E-Book Usage</option>
+                    <option value="holds">Holds Report</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label for="cr-format">Output Format</label>
+                  <select id="cr-format">
+                    <option value="table">Table (on-screen)</option>
+                    <option value="csv">CSV Download</option>
+                    <option value="pdf">PDF Download</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label for="cr-from">From Date</label>
+                  <input type="date" id="cr-from" />
+                </div>
+                <div class="form-row">
+                  <label for="cr-to">To Date</label>
+                  <input type="date" id="cr-to" />
+                </div>
+                <div class="form-row">
+                  <label for="cr-branch">Branch</label>
+                  <select id="cr-branch">
+                    <option value="all">All Branches</option>
+                    <option value="main">Main Library</option>
+                    <option value="north">North Branch</option>
+                    <option value="south">South Branch</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label for="cr-group">Group By</label>
+                  <select id="cr-group">
+                    <option value="day">Day</option>
+                    <option value="week">Week</option>
+                    <option value="month">Month</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary" style="margin-top:1rem;">Generate Report</button>
+            </form>
+            <div id="custom-report-output" style="margin-top:1rem;"></div>
+          </div>
+        </div>
+
+        <!-- Report Queue & Schedule -->
+        <div style="display:flex;flex-direction:column;gap:1.25rem;">
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">⏳ Report Queue</span>
+              <span class="badge badge-indigo" id="queue-badge">0</span>
+            </div>
+            <div class="card-body" id="report-queue-body">
+              <p style="font-size:.85rem;color:var(--text-3);text-align:center;padding:.5rem 0;">No reports queued.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">📅 Report Schedule</span>
+            </div>
+            <div class="card-body">
+              <form id="schedule-form" style="display:flex;flex-direction:column;gap:.75rem;">
+                <div class="form-row">
+                  <label for="sch-report">Report</label>
+                  <select id="sch-report">
+                    <option value="circulation">Circulation Summary</option>
+                    <option value="patron">Patron Activity</option>
+                    <option value="overdue">Overdue Analysis</option>
+                    <option value="collection">Collection Inventory</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label for="sch-freq">Frequency</label>
+                  <select id="sch-freq">
+                    <option value="daily">Daily</option>
+                    <option value="weekly">Weekly</option>
+                    <option value="monthly">Monthly</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label for="sch-email">Deliver To (email)</label>
+                  <input type="email" id="sch-email" placeholder="admin@bookvault.com" />
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm">Schedule Report</button>
+              </form>
+              <div id="schedule-list" style="margin-top:1rem;"></div>
+            </div>
+          </div>
+
+        </div>
+
+      </div><!-- /grid-2 -->
+
+      <!-- Recent Exports -->
+      <div class="card" style="margin-top:1.25rem;">
+        <div class="card-header">
+          <span class="card-title">📂 Recent Exports</span>
+          <button class="btn btn-ghost btn-sm" id="clear-exports-btn">Clear</button>
+        </div>
+        <div class="card-body" id="recent-exports-body">
+          <p style="font-size:.85rem;color:var(--text-3);text-align:center;">No recent exports.</p>
+        </div>
+      </div>
+
+    </div><!-- /page-body -->
+  </main>
+
+  <div id="toast-container"></div>
 
   <script src="../js/storage.js"></script>
   <script src="../js/books-data.js"></script>
